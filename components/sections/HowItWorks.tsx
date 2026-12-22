@@ -3,56 +3,16 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useId, useRef, useState } from "react";
-import { FoldTitle } from "@/components/Fold";
-import { mocks } from "@/components/mocks";
-import { ProductFrame } from "@/components/ProductFrame";
+import { useRef, useState } from "react";
+import { Journey } from "@/components/Journey";
+import { StepScreen } from "@/components/StepScreen";
 import { CtaRow } from "@/components/ui";
 import { Disc } from "@/components/Wordmark";
-import { howItWorks as c, screens } from "@/content/site";
+import { howItWorks as c } from "@/content/site";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const last = c.steps.length - 1;
-
-type Step = (typeof c.steps)[number];
-
-function StepScreen({ step, className }: { step: Step; className?: string }) {
-  const Mock = mocks[step.screen];
-  return (
-    <ProductFrame screen={screens[step.screen]} aside={step.when.split(", ")[1]} className={className}>
-      <Mock />
-    </ProductFrame>
-  );
-}
-
-/** One step of the plain list. On phones the detail folds under the title. */
-function ListStep({ step, defaultOpen }: { step: Step; defaultOpen: boolean }) {
-  const [open, setOpen] = useState(defaultOpen);
-  const id = useId();
-  const fold = `fold ${open ? "open" : ""}`;
-  return (
-    <li data-reveal className="items-center py-4 md:grid md:grid-cols-2 md:gap-10 md:py-0">
-      <div>
-        <p className="flex items-center gap-2 text-[0.9375rem] font-semibold">
-          <Disc className="h-4 w-4" />
-          {step.agent}
-        </p>
-        <h3 className="mt-1 text-[1.375rem] font-semibold leading-tight tracking-[-0.03em] md:mt-3 md:text-[1.75rem]">
-          <FoldTitle title={step.title} open={open} onToggle={() => setOpen(!open)} controls={`${id}-text ${id}-screen`} />
-        </h3>
-        <div id={`${id}-text`} className={fold}>
-          <p className="text-muted max-md:pt-1 md:mt-2">{step.text}</p>
-        </div>
-      </div>
-      <div id={`${id}-screen`} className={fold}>
-        <div>
-          <StepScreen step={step} className="max-md:my-4 max-md:shadow-none" />
-        </div>
-      </div>
-    </li>
-  );
-}
 
 export function HowItWorks() {
   const root = useRef<HTMLElement>(null);
@@ -142,11 +102,7 @@ export function HowItWorks() {
         <p data-reveal className="lede mt-5 max-w-[34rem] text-muted">
           {c.body}
         </p>
-        <ol className="mt-6 divide-y divide-line md:mt-12 md:space-y-16 md:divide-y-0">
-          {c.steps.map((s, i) => (
-            <ListStep key={s.title} step={s} defaultOpen={i === 0} />
-          ))}
-        </ol>
+        <Journey />
       </div>
 
       <div className="wrap pb-12 md:pb-16 lg:pb-24">

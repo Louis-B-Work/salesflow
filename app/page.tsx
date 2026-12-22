@@ -8,6 +8,7 @@ import { Pricing } from "@/components/sections/Pricing";
 import { Problem } from "@/components/sections/Problem";
 import { Proof } from "@/components/sections/Proof";
 import { WhatYouGet } from "@/components/sections/WhatYouGet";
+import { DemoDialog } from "@/components/DemoDialog";
 import { PageMotion } from "@/components/PageMotion";
 
 export default function Home() {
@@ -33,6 +34,7 @@ export default function Home() {
         </div>
       </main>
       <Footer />
+      <DemoDialog />
       <PageMotion />
     </>
   );

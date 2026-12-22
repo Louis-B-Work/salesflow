@@ -45,7 +45,7 @@ Once a theme is chosen, remove `<ThemeSwitcher />` from `components/sections/Nav
 
 ## Before launch
 
-- [ ] Connect the demo form: `onSubmit` in `components/sections/Demo.tsx`. It validates but sends nothing. Remove `previewNote` from `content/site.ts` afterwards.
+- [ ] Connect the demo form: `onSubmit` in `components/DemoForm.tsx`. It validates but sends nothing. Remove `previewNote` from `content/site.ts` afterwards.
 - [ ] Fill in the footer email, legal line, Privacy and Terms
 - [ ] Remove `robots: { index: false }` from `app/layout.tsx`
 - [ ] Get sign-off to use the Car Finance 247 name and figures
