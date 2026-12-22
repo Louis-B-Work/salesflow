@@ -226,7 +226,7 @@ export const proof = {
   stats: [
     { value: 40000, prefix: "", suffix: "+", label: "car-buyer conversations handled by the agents each month" },
     { value: 70, prefix: "", suffix: "%", label: "of those conversations turn into a lead" },
-    { value: 48, prefix: "+", suffix: "%", label: "uplift in allocation rate, the key conversion measure at Car\u00a0Finance\u00a0247" },
+    { value: 48, prefix: "+", suffix: "%", label: "uplift in allocation rate" },
   ],
 };
 

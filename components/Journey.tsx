@@ -59,11 +59,11 @@ export function Journey() {
         {c.steps.map((step) => (
           <li key={step.title} data-reveal className="items-center md:grid md:grid-cols-2 md:gap-10">
             <div>
-              <p className="flex items-center gap-2 text-[0.9375rem] font-semibold">
+              <p className="flex items-center gap-2 text-[0.9375rem] font-semibold max-md:hidden">
                 <Disc className="h-4 w-4" />
                 {step.agent}
               </p>
-              <h3 className="mt-2 text-[1.5rem] font-semibold leading-tight tracking-[-0.03em] md:mt-3 md:text-[1.75rem]">{step.title}</h3>
+              <h3 className="text-[1.5rem] font-semibold leading-tight tracking-[-0.03em] md:mt-3 md:text-[1.75rem]">{step.title}</h3>
               {/* On phones the chat below tells it */}
               <p className="mt-2 text-muted max-md:hidden">{step.text}</p>
             </div>
