@@ -5,6 +5,7 @@ const styles = {
   primary: "bg-primary text-on-primary hover:opacity-90",
   quiet: "border border-line bg-surface text-ink hover:bg-surface-2",
   onDeep: "bg-deep-accent text-deep hover:opacity-90",
+  quietOnDeep: "border border-deep-line text-on-deep hover:bg-deep-line",
   onAccent: "bg-on-accent text-accent hover:opacity-90",
 };
 
@@ -20,13 +21,12 @@ export function ButtonLink({ href, variant, className = "", children }: { href: 
 }
 
 /** Closing line of a section with a demo button beside it. */
-export function CtaRow({ text, children }: { text: string; children?: ReactNode }) {
+export function CtaRow({ text }: { text: string }) {
   return (
     <div data-reveal className="flex flex-col gap-6 border-t border-line pt-8 md:flex-row md:items-center md:justify-between lg:pt-10">
       <p className="text-balance text-[clamp(1.5rem,2vw,2.35rem)] font-semibold leading-tight tracking-[-0.03em]">{text}</p>
-      <div className="flex shrink-0 flex-wrap gap-3">
+      <div className="shrink-0">
         <ButtonLink href={nav.cta.href}>{nav.cta.label}</ButtonLink>
-        {children}
       </div>
     </div>
   );

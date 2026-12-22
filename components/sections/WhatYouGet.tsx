@@ -37,7 +37,7 @@ const vignettes = [
 
 export function WhatYouGet() {
   return (
-    <section id="what-you-get" className="wrap pb-[clamp(5rem,11vw,10rem)]">
+    <section id="what-you-get" className="section-y wrap">
       <div className="grid items-end gap-6 lg:grid-cols-12">
         <h2 data-reveal className="h-display lg:col-span-6">
           {c.headline}

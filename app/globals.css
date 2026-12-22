@@ -319,11 +319,11 @@
     transform: none;
   }
 
-  /* Problem timeline: the line draws, then the dots run out */
+  /* Timelines: each line draws in turn, then the dots run out */
   .js [data-reveal] .flow-line {
     transform: scaleX(0);
     transform-origin: left;
-    transition: transform 0.45s 0.15s var(--ease-flow);
+    transition: transform 0.45s calc((var(--i) * 60ms) + 0.15s) var(--ease-flow);
   }
   .js [data-reveal].in .flow-line {
     transform: none;
@@ -395,6 +395,7 @@
 }
 
 /* These sections bring their own top padding, so links land flush */
+#what-you-get,
 #how-it-works,
 #proof,
 #pricing {

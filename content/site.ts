@@ -73,7 +73,7 @@ export const hero = {
   // Shown either side of the CRM window, top to bottom.
   chips: {
     left: ["Replied in 6s", "Part-exchange noted"],
-    right: ["Test drive booked", "Follow-up scheduled", "Sam Reid briefed"],
+    right: ["Test drive booked", "Follow-up scheduled", "Salesperson briefed"],
   },
 };
 
@@ -81,6 +81,7 @@ export const problem = {
   // Each phrase stays whole. The last one always starts a new line.
   headline: ["Sunday, 9pm.", "A buyer enquires.", "Who answers?"],
   body: "Your team cares about every buyer, but they can't reply the moment each enquiry lands. Most dealer CRMs record the enquiry and leave the rest to you.",
+  label: "Without SalesFlow",
   breakLabel: "Where the flow breaks",
   // One chain of cause and effect. The flow breaks at the second step.
   steps: [
@@ -105,7 +106,33 @@ export const problem = {
       text: "Your team gets back to them, but they may already have bought from a dealer who answered first.",
     },
   ],
-  cta: "SalesFlow replies in seconds, even on a Sunday night.",
+  // The same night again, step for step, with an unbroken flow.
+  solved: {
+    label: "With SalesFlow",
+    headline: ["Same Sunday, 9pm.", "SalesFlow answers."],
+    steps: [
+      {
+        time: "Sunday, 9:41pm",
+        title: "The enquiry lands",
+        text: "The same buyer asks about the same car. The showroom is still closed.",
+      },
+      {
+        time: "Seconds later",
+        title: "SalesFlow replies",
+        text: "An agent confirms the car is in stock and offers times for a test drive.",
+      },
+      {
+        time: "Sunday, 9:42pm",
+        title: "Test drive booked",
+        text: "The buyer picks Thursday at 10:30 and has no reason to message anyone else.",
+      },
+      {
+        time: "Monday morning",
+        title: "Salesperson briefed",
+        text: "They start the day with the whole conversation already on the record.",
+      },
+    ],
+  },
 };
 
 export const whatYouGet = {
