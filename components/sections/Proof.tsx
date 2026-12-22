@@ -20,9 +20,9 @@ export function Proof() {
             </ButtonLink>
           </div>
         </div>
-        <dl className="mt-16 grid gap-10 md:grid-cols-[1.7fr_1fr_1fr] lg:mt-28 lg:gap-14">
+        <dl className="mt-12 grid grid-cols-2 gap-x-4 gap-y-8 md:mt-16 md:grid-cols-[1.7fr_1fr_1fr] md:gap-10 lg:mt-28 lg:gap-14">
           {c.stats.map((s, i) => (
-            <div key={s.label} data-reveal style={{ "--i": i } as CSSProperties} className="flex flex-col-reverse justify-end">
+            <div key={s.label} data-reveal style={{ "--i": i } as CSSProperties} className="flex flex-col-reverse justify-end max-md:first:col-span-2">
               <dt className="mt-3 max-w-[17rem] text-on-deep-muted">{s.label}</dt>
               <dd className="text-[clamp(3.75rem,8.4vw,8rem)] font-semibold leading-[0.9] tracking-[-0.055em] text-deep-accent">
                 <CountUp value={s.value} prefix={s.prefix} suffix={s.suffix} />

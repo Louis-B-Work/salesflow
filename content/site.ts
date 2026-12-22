@@ -80,7 +80,8 @@ export const hero = {
 export const problem = {
   // Each phrase stays whole. The last one always starts a new line.
   headline: ["Sunday, 9pm.", "A buyer enquires.", "Who answers?"],
-  body: "Your team cares about every buyer, but they can't reply the moment each enquiry lands. Most dealer CRMs record the enquiry and leave the rest to you.",
+  // Bodies written as a list show every sentence on desktop and one on phones.
+  body: ["Your team cares about every buyer, but they can't reply the moment each enquiry lands.", "Most dealer CRMs record the enquiry and leave the rest to you."],
   label: "Without SalesFlow",
   breakLabel: "The flow breaks",
   // One chain of cause and effect. The flow breaks at the second step.
@@ -137,7 +138,7 @@ export const problem = {
 
 export const whatYouGet = {
   headline: "Everything flows into one record.",
-  body: "The agents work inside the CRM, on the same customer record your sales team uses. Nothing slips between the first message, the test drive and the handover.",
+  body: ["The agents work inside the CRM, on the same customer record your sales team uses.", "Nothing slips between the first message, the test drive and the handover."],
   crm: {
     title: "A CRM for the showroom floor",
     body: "Made for sales teams who spend their day on the phone and in the inbox.",
@@ -206,7 +207,7 @@ export const howItWorks = {
 
 export const comparison = {
   headline: ["A chatbot answers.", "SalesFlow books the test drive."],
-  body: "A bolt-on chatbot forgets the buyer once the chat closes. A lead-provider inbox only tells you someone enquired. In SalesFlow, every reply, test drive and follow-up lands on the record your team already works from.",
+  body: ["A bolt-on chatbot forgets the buyer once the chat closes.", "A lead-provider inbox only tells you someone enquired.", "In SalesFlow, every reply, test drive and follow-up lands on the record your team already works from."],
   columns: { them: "Typical dealer CRM plus a bolt-on chatbot", us: "SalesFlow" },
   rows: [
     "Answers every enquiry in seconds, including nights and weekends",
@@ -229,7 +230,7 @@ export const proof = {
 
 export const pricing = {
   headline: "Big-group capability, priced for a dealership.",
-  body: "No seven-figure rollout, and no per-user pricing designed for groups ten times your size. SalesFlow is priced around what dealers really spend on tools.",
+  body: ["No seven-figure rollout, and no per-user pricing designed for groups ten times your size.", "SalesFlow is priced around what dealers really spend on tools."],
   points: [
     { title: "Live in days", text: "Connect your website, lead providers, inbox and phone. There is no integration project to run." },
     { title: "No seats to count", text: "Every salesperson on every site works with the same three agents, so there is no licence maths." },
@@ -239,7 +240,7 @@ export const pricing = {
 
 export const demo = {
   headline: "Bring us a real enquiry.",
-  body: "In 30 minutes we'll run the agents on car enquiries like yours. You'll see how they reply, how your team picks up and what changes in your diary.",
+  body: ["In 30 minutes we'll run the agents on car enquiries like yours.", "You'll see how they reply, how your team picks up and what changes in your diary."],
   points: ["We reply within one working day to fix a time", "Bring a typical enquiry and we'll run it live", "No commitment"],
   submit: "Book a demo",
   privacy: "We only use your details to arrange the demo.",

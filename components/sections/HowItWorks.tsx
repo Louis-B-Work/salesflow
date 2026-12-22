@@ -3,7 +3,8 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
+import { FoldTitle } from "@/components/Fold";
 import { mocks } from "@/components/mocks";
 import { ProductFrame } from "@/components/ProductFrame";
 import { CtaRow } from "@/components/ui";
@@ -14,12 +15,42 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const last = c.steps.length - 1;
 
-function StepScreen({ step, className }: { step: (typeof c.steps)[number]; className?: string }) {
+type Step = (typeof c.steps)[number];
+
+function StepScreen({ step, className }: { step: Step; className?: string }) {
   const Mock = mocks[step.screen];
   return (
     <ProductFrame screen={screens[step.screen]} aside={step.when.split(", ")[1]} className={className}>
       <Mock />
     </ProductFrame>
+  );
+}
+
+/** One step of the plain list. On phones the detail folds under the title. */
+function ListStep({ step, defaultOpen }: { step: Step; defaultOpen: boolean }) {
+  const [open, setOpen] = useState(defaultOpen);
+  const id = useId();
+  const fold = `fold ${open ? "open" : ""}`;
+  return (
+    <li data-reveal className="items-center py-4 md:grid md:grid-cols-2 md:gap-10 md:py-0">
+      <div>
+        <p className="flex items-center gap-2 text-[0.9375rem] font-semibold">
+          <Disc className="h-4 w-4" />
+          {step.agent}
+        </p>
+        <h3 className="mt-1 text-[1.375rem] font-semibold leading-tight tracking-[-0.03em] md:mt-3 md:text-[1.75rem]">
+          <FoldTitle title={step.title} open={open} onToggle={() => setOpen(!open)} controls={`${id}-text ${id}-screen`} />
+        </h3>
+        <div id={`${id}-text`} className={fold}>
+          <p className="text-muted max-md:pt-1 md:mt-2">{step.text}</p>
+        </div>
+      </div>
+      <div id={`${id}-screen`} className={fold}>
+        <div>
+          <StepScreen step={step} className="max-md:my-4 max-md:shadow-none" />
+        </div>
+      </div>
+    </li>
   );
 }
 
@@ -104,31 +135,21 @@ export function HowItWorks() {
       </div>
 
       {/* Plain list: small screens, reduced motion, no JavaScript */}
-      <div className="how-list section-y wrap">
+      <div className="how-list section-y wrap max-md:pb-8">
         <h2 data-reveal className="h-display max-w-[14ch]">
           {c.headline}
         </h2>
         <p data-reveal className="lede mt-5 max-w-[34rem] text-muted">
           {c.body}
         </p>
-        <ol className="mt-12 space-y-16">
-          {c.steps.map((s) => (
-            <li key={s.title} data-reveal className="grid items-center gap-6 md:grid-cols-2 md:gap-10">
-              <div>
-                <p className="flex items-center gap-2 text-[0.9375rem] font-semibold">
-                  <Disc className="h-4 w-4" />
-                  {s.agent}
-                </p>
-                <h3 className="mt-3 text-[1.75rem] font-semibold leading-tight tracking-[-0.03em]">{s.title}</h3>
-                <p className="mt-2 text-muted">{s.text}</p>
-              </div>
-              <StepScreen step={s} />
-            </li>
+        <ol className="mt-6 divide-y divide-line md:mt-12 md:space-y-16 md:divide-y-0">
+          {c.steps.map((s, i) => (
+            <ListStep key={s.title} step={s} defaultOpen={i === 0} />
           ))}
         </ol>
       </div>
 
-      <div className="wrap pb-16 lg:pb-24">
+      <div className="wrap pb-12 md:pb-16 lg:pb-24">
         <CtaRow text={c.cta} />
       </div>
     </section>

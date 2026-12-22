@@ -192,7 +192,7 @@
   padding-inline: clamp(1.25rem, 4vw, 3.5rem);
 }
 @utility section-y {
-  padding-block: clamp(5rem, 11vw, 10rem);
+  padding-block: clamp(4rem, 11vw, 10rem);
 }
 @utility h-display {
   font-size: clamp(2.35rem, 5.6vw, 6.5rem);
@@ -385,6 +385,36 @@
 #proof,
 #pricing {
   scroll-margin-top: -6rem;
+}
+
+/* Phones: secondary detail folds under its title. Without JS it all shows. */
+@media (width < 48rem) {
+  #what-you-get,
+  #how-it-works,
+  #proof,
+  #pricing {
+    scroll-margin-top: -4rem;
+  }
+  .js .fold {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+  }
+  .js .fold.open {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+  .js .fold > * {
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+@media (width < 48rem) and (prefers-reduced-motion: no-preference) {
+  .js .fold {
+    transition:
+      grid-template-rows 0.35s var(--ease-flow),
+      visibility 0.35s;
+  }
 }
 
 /* Lenis */

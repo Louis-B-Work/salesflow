@@ -61,7 +61,7 @@ export function Timeline({ label, steps, breakLabel }: { label: string; steps: S
           key={s.title}
           data-reveal
           style={{ "--i": i * 3 } as CSSProperties}
-          className={`relative grid grid-cols-[2rem_1fr] gap-x-5 lg:block ${i < last ? "pb-12 lg:pb-0" : ""}`}
+          className={`relative grid grid-cols-[2rem_1fr] gap-x-5 lg:block ${i < last ? "pb-8 md:pb-12 lg:pb-0" : ""}`}
         >
           {i < last && <span aria-hidden="true" className={`absolute left-[0.9375rem] lg:hidden ${sideLine(i)}`} />}
           <div aria-hidden="true" className="flex items-start lg:items-center">
@@ -83,7 +83,8 @@ export function Timeline({ label, steps, breakLabel }: { label: string; steps: S
             <h3 className={`mt-1 text-[clamp(1.5rem,1.7vw,2.15rem)] font-semibold leading-tight tracking-[-0.03em] ${broken && i === BREAK ? "text-danger" : ""}`}>
               {s.title}
             </h3>
-            <p className={`mt-2 max-w-[24em] text-[clamp(1.0625rem,1vw,1.3125rem)] ${muted}`}>{s.text}</p>
+            {/* On phones the walkthrough further down already tells the unbroken version in full */}
+            <p className={`mt-2 max-w-[24em] text-[clamp(1.0625rem,1vw,1.3125rem)] ${muted} ${broken ? "" : "max-md:hidden"}`}>{s.text}</p>
           </div>
         </li>
       ))}

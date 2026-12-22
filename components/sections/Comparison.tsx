@@ -1,4 +1,4 @@
-import { Cross, PhraseTitle, Tick } from "@/components/ui";
+import { Cross, PhraseTitle, Sentences, Tick } from "@/components/ui";
 import { comparison as c } from "@/content/site";
 
 export function Comparison() {
@@ -7,10 +7,10 @@ export function Comparison() {
       <div>
         <PhraseTitle phrases={c.headline} />
         <p data-reveal className="intro mt-6 max-w-[58em] text-muted lg:mt-8">
-          {c.body}
+          <Sentences of={c.body} phone={2} />
         </p>
       </div>
-      <table data-reveal className="mt-12 w-full border-separate border-spacing-0 text-left lg:mt-16">
+      <table data-reveal className="mt-8 w-full md:mt-12 border-separate border-spacing-0 text-left lg:mt-16">
         <thead>
           <tr className="align-bottom text-[0.8125rem] font-semibold leading-snug sm:text-base">
             <td />
@@ -25,7 +25,7 @@ export function Comparison() {
         <tbody>
           {c.rows.map((r, i) => (
             <tr key={r}>
-              <th scope="row" className="border-t border-line py-5 pr-4 text-[0.9375rem] font-semibold leading-snug sm:py-6 sm:text-xl sm:tracking-[-0.01em]">
+              <th scope="row" className="border-t border-line py-3.5 pr-4 max-md:text-balance text-[0.9375rem] font-semibold leading-snug sm:py-6 sm:text-xl sm:tracking-[-0.01em]">
                 {r}
               </th>
               <td className="border-t border-line text-muted">

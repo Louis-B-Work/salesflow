@@ -34,6 +34,16 @@ export function PhraseTitle({ phrases, endClass = "" }: { phrases: string[]; end
   );
 }
 
+/** Paragraph sentences. Phones show only the one at index `phone`, to keep the page short. */
+export function Sentences({ of, phone = 0 }: { of: string[]; phone?: number }) {
+  return of.map((s, i) => (
+    <span key={s} className={i === phone ? undefined : "max-md:hidden"}>
+      {i > 0 && " "}
+      {s}
+    </span>
+  ));
+}
+
 /** Closing line of a section with a demo button beside it. */
 export function CtaRow({ text }: { text: string }) {
   return (

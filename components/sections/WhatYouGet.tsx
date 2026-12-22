@@ -1,7 +1,8 @@
 import type { CSSProperties } from "react";
+import { Fold } from "@/components/Fold";
 import { PipelineMock } from "@/components/mocks";
 import { ProductFrame } from "@/components/ProductFrame";
-import { ButtonLink, Tick } from "@/components/ui";
+import { ButtonLink, Sentences, Tick } from "@/components/ui";
 import { Disc } from "@/components/Wordmark";
 import { nav, screens, whatYouGet as c } from "@/content/site";
 
@@ -43,36 +44,38 @@ export function WhatYouGet() {
           {c.headline}
         </h2>
         <p data-reveal className="intro text-muted lg:col-span-6 lg:pb-2">
-          {c.body}
+          <Sentences of={c.body} />
         </p>
       </div>
 
-      <div className="mt-12 grid gap-4 lg:mt-16 lg:grid-cols-3 lg:gap-5">
-        <article data-reveal className="grid gap-10 overflow-hidden rounded-[1.75rem] bg-surface-2 p-6 sm:p-10 lg:col-span-3 lg:grid-cols-2 lg:gap-14">
+      <div className="mt-8 grid gap-3 md:mt-12 md:gap-4 lg:mt-16 lg:grid-cols-3 lg:gap-5">
+        <article data-reveal className="grid gap-6 overflow-hidden md:gap-10 rounded-[1.75rem] bg-surface-2 p-6 sm:p-10 lg:col-span-3 lg:grid-cols-2 lg:gap-14">
           <div>
             <h3 className="text-[clamp(1.6rem,2.4vw,2.25rem)] font-semibold leading-tight tracking-[-0.03em]">{c.crm.title}</h3>
             <p className="mt-2 text-muted">{c.crm.body}</p>
-            <ul className="mt-8 divide-y divide-line border-y border-line">
+            <ul className="mt-5 divide-y md:mt-8 divide-line border-y border-line">
               {c.crm.points.map((p) => (
-                <li key={p.title} className="py-4">
-                  <p className="text-lg font-semibold leading-snug">{p.title}</p>
-                  <p className="text-muted">{p.text}</p>
+                <li key={p.title} className="py-1.5 md:py-4">
+                  <Fold as="h4" title={p.title} className="text-lg font-semibold leading-snug">
+                    <p className="text-muted max-md:pb-3">{p.text}</p>
+                  </Fold>
                 </li>
               ))}
             </ul>
           </div>
-          <ProductFrame screen={screens.pipeline} aside="This week" className="min-h-[22rem] self-stretch">
+          <ProductFrame screen={screens.pipeline} aside="This week" className="h-[17rem] md:h-auto md:min-h-[22rem] md:self-stretch">
             <PipelineMock />
           </ProductFrame>
         </article>
 
         {c.agents.map((a, i) => (
-          <article key={a.title} data-reveal style={{ "--i": i } as CSSProperties} className="flex flex-col rounded-[1.75rem] border border-line bg-surface p-6 sm:p-8">
-            <div aria-hidden="true" className="flex min-h-16 items-center">
+          <article key={a.title} data-reveal style={{ "--i": i } as CSSProperties} className="flex flex-col rounded-[1.75rem] border border-line bg-surface px-6 py-3 md:p-8">
+            <div aria-hidden="true" className="mb-8 flex min-h-16 items-center max-md:hidden">
               {vignettes[i]}
             </div>
-            <h3 className="mt-8 text-2xl font-semibold leading-tight tracking-[-0.025em]">{a.title}</h3>
-            <p className="mt-2 text-muted">{a.text}</p>
+            <Fold title={a.title} defaultOpen={i === 0} className="text-xl font-semibold leading-tight tracking-[-0.025em] md:text-2xl">
+              <p className="mt-2 text-muted max-md:mt-0 max-md:pb-3">{a.text}</p>
+            </Fold>
           </article>
         ))}
 

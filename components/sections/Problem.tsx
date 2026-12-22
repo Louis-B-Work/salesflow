@@ -1,5 +1,5 @@
 import { Timeline, timelineLabel } from "@/components/Timeline";
-import { ButtonLink, PhraseTitle } from "@/components/ui";
+import { ButtonLink, PhraseTitle, Sentences } from "@/components/ui";
 import { hero, nav, problem as c } from "@/content/site";
 
 /** The same Sunday night twice: the flow breaks without SalesFlow, then holds with it. */
@@ -9,9 +9,9 @@ export function Problem() {
       <section className="section-y wrap">
         <PhraseTitle phrases={c.headline} />
         <p data-reveal className="lede mt-6 max-w-[42em] text-muted lg:mt-8">
-          {c.body}
+          <Sentences of={c.body} />
         </p>
-        <p data-reveal className={`mb-8 mt-14 lg:mb-6 lg:mt-24 ${timelineLabel}`}>
+        <p data-reveal className={`mb-6 mt-10 md:mb-8 md:mt-14 lg:mb-6 lg:mt-24 ${timelineLabel}`}>
           {c.label}
         </p>
         <Timeline label={c.label} steps={c.steps} breakLabel={c.breakLabel} />
@@ -20,10 +20,10 @@ export function Problem() {
       <section className="bg-deep text-on-deep">
         <div className="section-y wrap">
           <PhraseTitle phrases={c.solved.headline} endClass="text-deep-accent" />
-          <div className="mt-14 lg:mt-20">
+          <div className="mt-10 md:mt-14 lg:mt-20">
             <Timeline label={c.solved.label} steps={c.solved.steps} />
           </div>
-          <div data-reveal className="mt-14 flex flex-wrap gap-3 lg:mt-20 lg:justify-end">
+          <div data-reveal className="mt-10 flex flex-wrap gap-3 md:mt-14 lg:mt-20 lg:justify-end">
             <ButtonLink href={nav.cta.href} variant="onDeep">
               {nav.cta.label}
             </ButtonLink>

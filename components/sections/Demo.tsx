@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { buttonClass, Tick } from "@/components/ui";
+import { buttonClass, Sentences, Tick } from "@/components/ui";
 import { Disc } from "@/components/Wordmark";
 import { demo as c } from "@/content/site";
 
@@ -39,12 +39,14 @@ export function Demo() {
   };
 
   return (
-    <section id="demo" className="wrap pb-[clamp(5rem,11vw,10rem)]">
-      <div className="grid gap-12 rounded-[2rem] bg-surface-2 p-6 sm:p-10 lg:grid-cols-2 lg:gap-20 lg:p-16">
+    <section id="demo" className="wrap pb-[clamp(4rem,11vw,10rem)]">
+      <div className="grid gap-8 rounded-[2rem] bg-surface-2 p-6 sm:p-10 md:gap-12 lg:grid-cols-2 lg:gap-20 lg:p-16">
         <div data-reveal>
           <h2 className="h-display">{c.headline}</h2>
-          <p className="lede mt-6 max-w-[30rem] text-muted">{c.body}</p>
-          <ul className="mt-8 space-y-3 font-semibold">
+          <p className="lede mt-6 max-w-[30rem] text-muted">
+            <Sentences of={c.body} />
+          </p>
+          <ul className="mt-6 space-y-3 md:mt-8 font-semibold">
             {c.points.map((p) => (
               <li key={p} className="flex items-center gap-3">
                 <Tick className="shrink-0" />
