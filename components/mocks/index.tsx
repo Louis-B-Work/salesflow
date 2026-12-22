@@ -9,13 +9,16 @@ const inboxList = [
   { initials: "JB", name: "Jo Barnes", text: "Thanks, that's really helpful", time: "7:12pm" },
 ];
 
-function LeadThread() {
+/** `brief` drops one message on phones, where the walkthrough shows the whole chat. */
+function LeadThread({ brief = false }: { brief?: boolean }) {
   return (
     <>
       <Bubble from="buyer">Hi, I&apos;ve seen the blue 2022 hatchback on your website. Is it still available, and could I book a test drive this week?</Bubble>
       <Bubble from="agent">Hi Priya, yes, it&apos;s still in stock. Would Tuesday or Thursday suit you for a test drive? And will you have a car to part-exchange?</Bubble>
       <AgentNote>Lead response agent, replied in 6s</AgentNote>
-      <Bubble from="buyer">Thursday morning works. Around 10:30? And yes, I&apos;d want to part-exchange.</Bubble>
+      <div className={brief ? "contents max-md:hidden" : "contents"}>
+        <Bubble from="buyer">Thursday morning works. Around 10:30? And yes, I&apos;d want to part-exchange.</Bubble>
+      </div>
       <Booking>Test drive, Thu 10:30 with Sam Reid</Booking>
     </>
   );
@@ -46,8 +49,8 @@ export function InboxMock() {
           </div>
           <span className="rounded-full bg-surface-2 px-3 py-1 text-[0.75rem] font-semibold">Qualified</span>
         </div>
-        <div className="flex flex-1 flex-col justify-center gap-3 p-5">
-          <LeadThread />
+        <div className="flex flex-1 flex-col justify-center gap-3 p-4 md:p-5">
+          <LeadThread brief />
         </div>
       </div>
       <div className="hidden border-l border-line p-5 @4xl:block">

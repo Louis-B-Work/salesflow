@@ -259,6 +259,10 @@
   min-height: 100svh;
   overflow-x: clip; /* the tilted card may rise above, never sideways */
 }
+.stage-deck {
+  position: relative;
+  width: 100%;
+}
 .stage-back {
   display: none;
 }
@@ -385,6 +389,24 @@
 #proof,
 #pricing {
   scroll-margin-top: -6rem;
+}
+
+/* Phones: the hero card floats between the navbar and the wordmark */
+@media (width < 48rem) {
+  .stage-view {
+    min-height: 0;
+    padding-inline: 0.75rem;
+  }
+}
+@media (width < 48rem) and (prefers-reduced-motion: no-preference) {
+  .js .stage-track {
+    height: 215svh;
+  }
+  .js .stage-view {
+    display: flex;
+    align-items: center;
+    padding-block: 5.5rem 24vw;
+  }
 }
 
 /* Phones: secondary detail folds under its title. Without JS it all shows. */
