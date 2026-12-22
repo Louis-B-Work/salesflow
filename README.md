@@ -29,8 +29,7 @@ Images fill the frame and are cropped from the right and bottom. Export at twice
 |---|---|---|
 | `conversation` | Expanding card after the hero | 1086 x 606 |
 | `dashboard`, `customers`, `closing`, `report` | The CRM section | 1680 x 606 |
-| `leadResponse`, `followUp`, `record` | How it works | 790 x 542 |
-| `webChat` | How it works | 790 x 498 |
+| `leadResponse`, `webChat`, `followUp`, `record` | How it works | 790 x 542 |
 
 Until then, the built versions in `components/mocks/crm.tsx` follow the real CRM's menu, stages, columns and tabs, with made-up data.
 

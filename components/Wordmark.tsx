@@ -25,6 +25,6 @@ export function Wordmark({ animate = false, className = "" }: { animate?: boolea
 
 export function Logo() {
   return (
-    <span className="block pb-[0.12em] text-[1.75rem] font-semibold leading-none tracking-[-0.045em] xl:text-[2rem]">salesflow</span>
+    <span className="block pb-[0.12em] text-[1.75rem] font-semibold leading-none tracking-[-0.045em] max-[23rem]:text-[1.5rem] xl:text-[2rem]">salesflow</span>
   );
 }

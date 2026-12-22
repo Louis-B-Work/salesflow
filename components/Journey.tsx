@@ -61,7 +61,7 @@ export function Journey() {
             <div>
               <p className="flex items-center gap-2 text-[0.9375rem] font-semibold max-md:hidden">
                 <Disc className="h-4 w-4" />
-                {step.agent}
+                {step.when}
               </p>
               <h3 className="text-[1.5rem] font-semibold leading-tight tracking-[-0.03em] md:mt-3 md:text-[1.75rem]">{step.title}</h3>
               {/* On phones the chat below tells it */}

@@ -290,10 +290,11 @@ const Tabs = ({ active }: { active: string }) => (
   </div>
 );
 
-const Facts = ({ rows }: { rows: string[][] }) => (
+/** Label and value rows. `fresh` tints the rows this step changed. */
+const Facts = ({ rows, fresh = [] }: { rows: string[][]; fresh?: string[] }) => (
   <dl className="divide-y divide-line">
     {rows.map(([k, v]) => (
-      <div key={k} className="flex justify-between gap-3 py-2">
+      <div key={k} className={`flex justify-between gap-3 py-2 ${fresh.includes(k) ? "-mx-2 rounded-lg bg-surface-2 px-2" : ""}`}>
         <dt className="text-muted">{k}</dt>
         <dd className="text-right font-semibold">{v}</dd>
       </div>
@@ -301,8 +302,25 @@ const Facts = ({ rows }: { rows: string[][] }) => (
   </dl>
 );
 
-/** Messages tab of Priya's record. */
-function MessagesScreen({ stage, channel, composer = false, children }: { stage: Stage; channel: "SMS" | "WhatsApp"; composer?: boolean; children: ReactNode }) {
+const journey: Stage[] = ["New lead", "Allocated", "Appointment", "Build deal", "Handover", "Sold"];
+
+/** Where the deal is, along the top of the record. Phones show the bars only. */
+function StageStrip({ stage }: { stage: Stage }) {
+  const at = journey.indexOf(stage);
+  return (
+    <div className="flex shrink-0 gap-1.5 border-b border-line bg-surface px-4 py-2.5 @lg:px-5">
+      {journey.map((s, i) => (
+        <div key={s} className="flex-1">
+          <span className={`block h-1.5 rounded-full ${i <= at ? "bg-primary" : "bg-line"}`} />
+          <span className={`mt-1 hidden whitespace-nowrap text-[0.6875rem] font-semibold @lg:block ${i === at ? "" : "text-muted"}`}>{s}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Messages tab of Priya's record. `strip` shows the deal stages along the top. */
+function MessagesScreen({ stage, channel, composer = false, strip = false, children }: { stage: Stage; channel: "SMS" | "WhatsApp"; composer?: boolean; strip?: boolean; children: ReactNode }) {
   return (
     <Shell active="Customers" crumbs={["Customers", "Priya Shah"]} aside={<StagePill stage={stage} />}>
       <div className="flex h-full">
@@ -319,6 +337,7 @@ function MessagesScreen({ stage, channel, composer = false, children }: { stage:
           />
         </div>
         <div className="flex min-w-0 flex-1 flex-col">
+          {strip && <StageStrip stage={stage} />}
           <Tabs active="Messages" />
           <div className="hidden shrink-0 justify-center gap-1 border-b border-line bg-surface-2 p-1.5 @lg:flex">
             {["SMS", "WhatsApp", "Email"].map((c) => (
@@ -362,19 +381,22 @@ export const ConversationMock = () => (
   </MessagesScreen>
 );
 
+/* The walkthrough: Priya's record at four points, from new lead to sold. */
+
 export const LeadResponseMock = () => (
-  <MessagesScreen stage="Appointment" channel="SMS">
+  <MessagesScreen stage="New lead" channel="SMS" strip>
     <LeadThread />
   </MessagesScreen>
 );
 
 export const FollowUpMock = () => (
-  <MessagesScreen stage="Appointment" channel="SMS">
-    <Bubble from="agent" short="See you Thursday at 10:30, Priya. Your car is set aside.">
-      Hi Priya, looking forward to Thursday at 10:30. The car is set aside for your test drive, and I&apos;ve sent over the guide part-exchange figure so nothing is a surprise.
+  <MessagesScreen stage="Appointment" channel="SMS" strip>
+    <Bubble from="agent" short="See you tomorrow at 10:30, Priya. Your car is set aside.">
+      Hi Priya, looking forward to seeing you tomorrow at 10:30. The Jazz is set aside for your test drive, and Sam has your part-exchange details ready.
     </Bubble>
-    <AgentNote>Follow-up agent, day 3</AgentNote>
-    <Bubble from="buyer">Great, thanks</Bubble>
+    <AgentNote>Follow-up agent, Wed 6:00pm</AgentNote>
+    <Bubble from="buyer">Great, see you then</Bubble>
+    <Booking icon="tick">Test drive confirmed, Thu 10:30</Booking>
   </MessagesScreen>
 );
 
@@ -394,45 +416,80 @@ export const ClosingMock = () => (
   </MessagesScreen>
 );
 
-const journey: Stage[] = ["New lead", "Allocated", "Appointment", "Build deal", "Handover", "Sold"];
-
-export function RecordMock() {
-  const at = journey.indexOf("Build deal");
+/** Overview tab of Priya's record: the details, and what has happened so far. */
+function OverviewScreen({ stage, facts, fresh, activity }: { stage: Stage; facts: string[][]; fresh: string[]; activity: { icon: IconName; what: string; who: string; when: string }[] }) {
   return (
-    <Shell active="Customers" crumbs={["Customers", "Priya Shah"]} aside={<StagePill stage="Build deal" />}>
+    <Shell active="Customers" crumbs={["Customers", "Priya Shah"]} aside={<StagePill stage={stage} />}>
       <div className="flex h-full flex-col">
+        <StageStrip stage={stage} />
         <Tabs active="Overview" />
-        <div className="flex min-h-0 flex-1 flex-col justify-center p-4 @lg:px-6">
-          <div className="flex items-center gap-3">
+        <div className="flex min-h-0 flex-1 flex-col p-4 @lg:px-5">
+          <div className="mb-3 hidden items-center gap-3 @lg:flex">
             <Avatar initials="PS" solid />
             <div>
               <p className="text-lg font-semibold leading-tight">Priya Shah</p>
               <p className="text-muted">Honda Jazz, 2022, blue</p>
             </div>
           </div>
-          <div className="mt-4 flex gap-1.5">
-            {journey.map((s, i) => (
-              <div key={s} className="flex-1">
-                <span className={`block h-1.5 rounded-full ${i <= at ? "bg-primary" : "bg-line"}`} />
-                <span className={`mt-1 hidden text-[0.6875rem] font-semibold @lg:block ${i === at ? "" : "text-muted"}`}>{s}</span>
-              </div>
-            ))}
+          <div className="grid gap-3">
+            <div className="rounded-xl border border-line bg-surface px-4 py-1.5">
+              <Facts rows={facts} fresh={fresh} />
+            </div>
+            <ul className="rounded-xl border border-line bg-surface px-4 py-1">
+              {activity.map((a, i) => (
+                <li key={a.what} className={`items-center gap-3 border-line py-2 ${i ? "border-t" : ""} ${i > 1 ? "hidden @lg:flex" : "flex"}`}>
+                  <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full ${i === 0 ? "bg-primary text-on-primary" : "bg-surface-2"}`}>
+                    <Icon name={a.icon} />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block font-semibold">{a.what}</span>
+                    <span className="block text-[0.75rem] text-muted">
+                      {a.who}, {a.when}
+                    </span>
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
-          <div className="mt-2 @lg:mt-3">
-            <Facts
-              rows={[
-                ["Test drive", "Thu 10:30"],
-                ["Part-exchange", "Guide value on record"],
-                ["Allocated to", "Sam Reid"],
-              ]}
-            />
-          </div>
-          <span className="mt-3 rounded-xl bg-primary px-4 py-2.5 text-center font-semibold text-on-primary @lg:w-fit">Send documents to sign</span>
         </div>
       </div>
     </Shell>
   );
 }
+
+export const WebChatMock = () => (
+  <OverviewScreen
+    stage="Appointment"
+    facts={[
+      ["Test drive", "Thu 10:30"],
+      ["Part-exchange", "Ford Fiesta, 2017"],
+      ["Allocated to", "Sam Reid"],
+    ]}
+    fresh={["Part-exchange"]}
+    activity={[
+      { icon: "chat", what: "Part-exchange details added", who: "Website chat agent", when: "Tue 12:40pm" },
+      { icon: "calendar", what: "Test drive booked", who: "Lead response agent", when: "Sun 9:44pm" },
+      { icon: "person", what: "Website enquiry received", who: "Blue Honda Jazz", when: "Sun 9:41pm" },
+    ]}
+  />
+);
+
+export const RecordMock = () => (
+  <OverviewScreen
+    stage="Sold"
+    facts={[
+      ["Figures", "Agreed"],
+      ["Documents", "Signed"],
+      ["Collection", "Sat 11:00"],
+    ]}
+    fresh={["Figures", "Documents"]}
+    activity={[
+      { icon: "proposal", what: "Documents signed", who: "Priya Shah", when: "Thu 3:20pm" },
+      { icon: "pound", what: "Figures agreed", who: "Sam Reid", when: "Thu 11:45am" },
+      { icon: "car", what: "Test drive completed", who: "Sam Reid", when: "Thu 11:00am" },
+    ]}
+  />
+);
 
 /* ------------------------------------------------------------------ Reports */
 

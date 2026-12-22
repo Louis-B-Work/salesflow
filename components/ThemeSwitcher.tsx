@@ -52,7 +52,7 @@ export function ThemeSwitcher() {
           title={t.label}
           aria-pressed={theme === t.id}
           onClick={() => set("theme", t.id)}
-          className={`grid h-8 w-8 sm:h-10 sm:w-10 place-items-center rounded-full transition-colors duration-200 ${theme === t.id ? "bg-surface-2" : ""}`}
+          className={`grid h-8 w-8 max-[23rem]:w-6 sm:h-10 sm:w-10 place-items-center rounded-full transition-colors duration-200 ${theme === t.id ? "bg-surface-2" : ""}`}
         >
           <span
             className={`h-[1.125rem] w-[1.125rem] sm:h-5 sm:w-5 rounded-full border border-muted/50 transition-transform duration-200 ${theme === t.id ? "scale-110" : ""}`}
@@ -66,7 +66,7 @@ export function ThemeSwitcher() {
         aria-label={mode === "dark" ? "Switch to light mode" : "Switch to dark mode"}
         title={mode === "dark" ? "Light mode" : "Dark mode"}
         onClick={() => set("mode", mode === "dark" ? "light" : "dark")}
-        className="grid h-8 w-8 sm:h-10 sm:w-10 place-items-center rounded-full text-ink transition-colors duration-200 hover:bg-surface-2"
+        className="grid h-8 w-8 max-[23rem]:w-6 sm:h-10 sm:w-10 place-items-center rounded-full text-ink transition-colors duration-200 hover:bg-surface-2"
       >
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
           <circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" strokeWidth="1.5" />

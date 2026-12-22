@@ -12,65 +12,44 @@ export type Screen = {
   darkSrc?: string | null;
   /** Describes the screen to people using a screen reader. */
   alt: string;
-  /** Text in the frame's title bar. */
-  title: string;
-  /** A CRM screen with its own top bar, so the frame shows no title bar. */
-  app?: boolean;
 };
 
 export const screens = {
   conversation: {
     src: null,
-    app: true,
     alt: "Priya Shah's record in the salesflow CRM: the enquiry was answered in 6 seconds and a test drive is booked for Thursday at 10:30 with Sam Reid.",
-    title: "Messages",
   },
   dashboard: {
     src: null,
-    app: true,
     alt: "salesflow dashboard: customers, unallocated leads, appointments, priority queue, and the proposals waiting for action.",
-    title: "Dashboard",
   },
   customers: {
     src: null,
-    app: true,
     alt: "salesflow customer list: buyers counted by stage, with overdue test drives and unallocated leads flagged.",
-    title: "Customers",
   },
   closing: {
     src: null,
-    app: true,
     alt: "Sam Reid sends Priya her documents by WhatsApp from her customer record, and she signs them.",
-    title: "Messages",
   },
   report: {
     src: null,
-    app: true,
     alt: "salesflow sales report: vehicles sold, average selling price, finance penetration and gross profit for the month.",
-    title: "Sales report",
   },
   leadResponse: {
     src: null,
-    app: true,
-    alt: "The lead response agent answers Priya's website form and books a test drive.",
-    title: "Messages",
+    alt: "Priya's new record in the CRM, at the New lead stage: the agent has replied to the website enquiry and booked a test drive.",
   },
   webChat: {
     src: null,
-    alt: "The website chat agent recognises Priya's booking and offers a guide part-exchange value.",
-    title: "Website chat",
+    alt: "Priya's record at the Appointment stage: the website chat has added the part-exchange details next to the test drive.",
   },
   followUp: {
     src: null,
-    app: true,
-    alt: "The follow-up agent texts Priya the evening before the test drive.",
-    title: "Messages",
+    alt: "Priya's record at the Appointment stage: the follow-up agent has sent a reminder and Priya has confirmed.",
   },
   record: {
     src: null,
-    app: true,
-    alt: "Priya's customer record at the Build deal stage, ready for Sam Reid to send the documents to sign.",
-    title: "Customer record",
+    alt: "Priya's record at the Sold stage: figures agreed, documents signed and collection booked.",
   },
 } satisfies Record<string, Screen>;
 
@@ -200,37 +179,33 @@ export const agents = {
 };
 
 export const howItWorks = {
-  headline: "Follow one enquiry from first message to sale.",
+  headline: "One enquiry, one record, all the way to sale.",
   cta: "Want to see this on one of your own enquiries?",
   swipe: "Swipe to follow the journey",
-  body: "Priya has one conversation. Behind it, three agents and your sales team share the same record.",
+  body: "Every message and booking lands on Priya's record, so your team always knows where the deal stands.",
   steps: [
     {
-      agent: "Instant lead response",
-      when: "Website form, Sunday 9:41pm",
-      title: "The first reply lands in seconds",
-      text: "Priya asks about a blue hatchback. The agent confirms it is in stock, offers two days for a test drive and asks about a part-exchange.",
+      when: "Sunday, 9:41pm",
+      title: "The enquiry becomes a record",
+      text: "Priya asks about a blue Jazz on your website. The agent replies in seconds and books a test drive, and it is all in the CRM.",
       screen: "leadResponse",
     },
     {
-      agent: "Website chat",
-      when: "Website chat, Tuesday 12:40pm",
-      title: "The chat already knows about Thursday",
-      text: "Priya wants a rough part-exchange value. The agent can see the booking, so it adds a guide figure to the same record.",
+      when: "Tuesday, 12:40pm",
+      title: "Every chat adds to it",
+      text: "Priya asks the website chat about a part-exchange. The details go on the same record, ready for Sam.",
       screen: "webChat",
     },
     {
-      agent: "Follow-up",
-      when: "SMS, Wednesday 6:00pm",
-      title: "A reminder at the right moment",
-      text: "The evening before, a text confirms the time, the car and the guide figure. Nothing on the day comes as a surprise.",
+      when: "Wednesday, 6:00pm",
+      title: "Nobody has to remember to chase",
+      text: "The follow-up agent texts a reminder the evening before. Sam can see it was sent and that Priya confirmed.",
       screen: "followUp",
     },
     {
-      agent: "Your sales team",
-      when: "CRM, Thursday 11:15am",
-      title: "Sam closes the deal in the CRM",
-      text: "The whole conversation is on the record, so Priya repeats nothing. Sam Reid builds the deal, then sends the documents to sign.",
+      when: "Thursday, 3:20pm",
+      title: "Sam closes the deal",
+      text: "Sam agrees the figures, sends the documents to sign and marks the car as sold, all from the same record.",
       screen: "record",
     },
   ] as const,

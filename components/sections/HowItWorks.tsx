@@ -65,7 +65,7 @@ export function HowItWorks() {
                       <li key={s.title}>
                         <button type="button" onClick={() => goTo(i)} aria-current={active === i ? "step" : undefined} className="block w-full text-left">
                           <span className={`block text-xl font-semibold leading-snug transition-colors duration-300 ${active === i ? "text-ink" : "text-muted"}`}>{s.title}</span>
-                          <span className="block text-[0.9375rem] text-muted">{s.agent}</span>
+                          <span className="block text-[0.9375rem] text-muted">{s.when}</span>
                         </button>
                         <div className={`grid transition-[grid-template-rows,opacity] duration-400 ease-flow ${active === i ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
                           <p className="max-w-[30rem] overflow-hidden text-muted">
@@ -77,15 +77,15 @@ export function HowItWorks() {
                   </ol>
                 </div>
               </div>
+              {/* Each step fades in over the last, so the CRM stays put and only the record changes */}
               <div className="relative h-[min(34rem,70svh)]">
                 {c.steps.map((s, i) => (
                   <div
                     key={s.screen}
                     aria-hidden={active !== i}
-                    className="absolute inset-0 transition duration-400 ease-flow"
-                    style={{ opacity: active === i ? 1 : 0, transform: `translateY(${active === i ? 0 : active > i ? -36 : 36}px) scale(${active === i ? 1 : 0.97})` }}
+                    className={`absolute inset-0 transition-opacity duration-400 ease-flow ${i <= active ? "" : "opacity-0"}`}
                   >
-                    <StepScreen step={s} className="h-full" />
+                    <StepScreen step={s} className={`h-full ${i ? "shadow-none" : ""}`} />
                   </div>
                 ))}
               </div>
