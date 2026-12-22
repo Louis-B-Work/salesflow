@@ -1,6 +1,6 @@
 # SalesFlow
 
-One-page site for SalesFlow, the dealer CRM with three AI agents inside.
+One-page site for SalesFlow, the dealer CRM that keeps every deal in flow.
 Built with Next.js, Tailwind CSS, GSAP ScrollTrigger and Lenis.
 
 ## Run it
@@ -27,9 +27,9 @@ Images fill the frame and are cropped from the right and bottom. Export at twice
 
 | Screen | Where | Largest size |
 |---|---|---|
-| `conversation` | Expanding card after the hero | 1086 x 606 |
-| `dashboard`, `customers`, `closing`, `report` | The CRM section | 1680 x 606 |
-| `leadResponse`, `webChat`, `followUp`, `record` | How it works | 790 x 542 |
+| `dashboard` | Expanding card after the hero | 1086 x 606 |
+| `leadResponse`, `allocated`, `followUp`, `buildDeal`, `closing`, `record` | The flow, one per stage | 790 x 542 |
+| `customers`, `conversation`, `report` | The CRM section | 1680 x 606 |
 
 Until then, the built versions in `components/mocks/crm.tsx` follow the real CRM's menu, stages, columns and tabs, with made-up data.
 
@@ -56,4 +56,7 @@ Every push to `main` builds the site and publishes it to GitHub Pages ([workflow
 - [ ] Remove `robots: { index: false }` from `app/layout.tsx`
 - [ ] Add `title` and `description` back in `app/layout.tsx`, from `meta` in `content/site.ts`. They are left out so shared links show no preview text
 - [ ] Get sign-off to use the Car Finance 247 name and figures
+- [ ] Confirm the pricing claims hold for the CRM itself: no seats to count, live in days, no developer needed
+- [ ] Confirm the comparison with a typical dealer CRM is fair
+- [ ] Add a proof figure for the CRM. The current three describe its AI
 - [ ] Replace the mock screens

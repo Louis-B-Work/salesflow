@@ -1,13 +1,14 @@
-import { ClosingMock, ConversationMock, CustomersMock, DashboardMock, FollowUpMock, LeadResponseMock, RecordMock, ReportMock, WebChatMock } from "./crm";
+import { AllocatedMock, BuildDealMock, ClosingMock, ConversationMock, CustomersMock, DashboardMock, FollowUpMock, LeadResponseMock, RecordMock, ReportMock } from "./crm";
 
 export const mocks = {
   conversation: ConversationMock,
   dashboard: DashboardMock,
   customers: CustomersMock,
-  closing: ClosingMock,
   report: ReportMock,
   leadResponse: LeadResponseMock,
-  webChat: WebChatMock,
+  allocated: AllocatedMock,
   followUp: FollowUpMock,
+  buildDeal: BuildDealMock,
+  closing: ClosingMock,
   record: RecordMock,
 };

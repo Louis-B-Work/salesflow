@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Disc } from "@/components/Wordmark";
-import { AgentNote, Avatar, Booking, Bubble } from "./parts";
+import { SentNote, Avatar, Booking, Bubble } from "./parts";
 
 /*
  * The SalesFlow CRM, drawn to match the real product: same menu, stages,
@@ -330,9 +330,9 @@ function MessagesScreen({ stage, channel, composer = false, strip = false, child
           <Facts
             rows={[
               ["Source", "Website"],
-              ["Test drive", "Thu 10:30"],
+              ["Test drive", stage === "New lead" ? "To book" : "Thu 10:30"],
               ["Part-exchange", "Yes"],
-              ["Allocated to", "Sam Reid"],
+              ["Allocated to", stage === "New lead" ? "Unallocated" : "Sam Reid"],
             ]}
           />
         </div>
@@ -364,24 +364,24 @@ const LeadThread = () => (
     <Bubble from="buyer" short="Is the blue 2022 Jazz still available?">
       Hi, I&apos;ve seen the blue 2022 Jazz on your website. Is it still available, and could I book a test drive this week?
     </Bubble>
-    <Bubble from="agent" short="Hi Priya, yes. Tuesday or Thursday for a test drive?">
+    <Bubble from="dealer" short="Hi Priya, yes. Tuesday or Thursday for a test drive?">
       Hi Priya, yes, it&apos;s still in stock. Would Tuesday or Thursday suit you for a test drive? And will you have a car to part-exchange?
     </Bubble>
-    <AgentNote>Lead response agent, replied in 6s</AgentNote>
+    <SentNote>Sent by SalesFlow in 6 seconds</SentNote>
     <Bubble from="buyer" short="Thursday, 10:30 please.">
       Thursday morning works. Around 10:30? And yes, I&apos;d want to part-exchange.
     </Bubble>
-    <Booking>Test drive, Thu 10:30 with Sam Reid</Booking>
   </>
 );
 
 export const ConversationMock = () => (
   <MessagesScreen stage="Appointment" channel="SMS" composer>
     <LeadThread />
+    <Booking>Test drive, Thu 10:30 with Sam Reid</Booking>
   </MessagesScreen>
 );
 
-/* The walkthrough: Priya's record at four points, from new lead to sold. */
+/* The walkthrough: Priya's record at each stage, from new lead to sold. */
 
 export const LeadResponseMock = () => (
   <MessagesScreen stage="New lead" channel="SMS" strip>
@@ -391,24 +391,24 @@ export const LeadResponseMock = () => (
 
 export const FollowUpMock = () => (
   <MessagesScreen stage="Appointment" channel="SMS" strip>
-    <Bubble from="agent" short="See you tomorrow at 10:30, Priya. Your car is set aside.">
+    <Bubble from="dealer" short="See you tomorrow at 10:30, Priya. Your car is set aside.">
       Hi Priya, looking forward to seeing you tomorrow at 10:30. The Jazz is set aside for your test drive, and Sam has your part-exchange details ready.
     </Bubble>
-    <AgentNote>Follow-up agent, Wed 6:00pm</AgentNote>
+    <SentNote>Sent by SalesFlow, Wed 6:00pm</SentNote>
     <Bubble from="buyer">Great, see you then</Bubble>
     <Booking icon="tick">Test drive confirmed, Thu 10:30</Booking>
   </MessagesScreen>
 );
 
 export const ClosingMock = () => (
-  <MessagesScreen stage="Handover" channel="WhatsApp" composer>
+  <MessagesScreen stage="Handover" channel="WhatsApp" strip>
     <Bubble from="buyer" short="Loved the Jazz. Happy with the figures.">
       Loved the Jazz today. We&apos;re happy with the figures, so what happens next?
     </Bubble>
-    <Bubble from="agent" short="Great news. Your documents are ready to sign here.">
+    <Bubble from="dealer" short="Great news. Your documents are ready to sign here.">
       Great news, Priya. Your documents are ready to sign, and I&apos;ve added the link here. You can collect the car on Saturday.
     </Bubble>
-    <AgentNote>Sam Reid, WhatsApp</AgentNote>
+    <SentNote>Sam Reid, WhatsApp</SentNote>
     <Bubble from="buyer" short="All signed!">
       All signed. See you Saturday!
     </Bubble>
@@ -457,19 +457,36 @@ function OverviewScreen({ stage, facts, fresh, activity }: { stage: Stage; facts
   );
 }
 
-export const WebChatMock = () => (
+export const AllocatedMock = () => (
   <OverviewScreen
-    stage="Appointment"
+    stage="Allocated"
     facts={[
-      ["Test drive", "Thu 10:30"],
-      ["Part-exchange", "Ford Fiesta, 2017"],
+      ["Wants to visit", "Thu 10:30"],
+      ["Part-exchange", "Yes"],
       ["Allocated to", "Sam Reid"],
     ]}
-    fresh={["Part-exchange"]}
+    fresh={["Allocated to"]}
     activity={[
-      { icon: "chat", what: "Part-exchange details added", who: "Website chat agent", when: "Tue 12:40pm" },
-      { icon: "calendar", what: "Test drive booked", who: "Lead response agent", when: "Sun 9:44pm" },
-      { icon: "person", what: "Website enquiry received", who: "Blue Honda Jazz", when: "Sun 9:41pm" },
+      { icon: "person", what: "Allocated to Sam Reid", who: "Asha Patel", when: "Mon 8:45am" },
+      { icon: "chat", what: "Reply sent", who: "SalesFlow", when: "Sun 9:41pm" },
+      { icon: "car", what: "Website enquiry received", who: "Blue Honda Jazz", when: "Sun 9:41pm" },
+    ]}
+  />
+);
+
+export const BuildDealMock = () => (
+  <OverviewScreen
+    stage="Build deal"
+    facts={[
+      ["Honda Jazz", "£15,995"],
+      ["Part-exchange, Ford Fiesta", "£5,500"],
+      ["Left to pay", "£10,495"],
+    ]}
+    fresh={["Left to pay"]}
+    activity={[
+      { icon: "pound", what: "Figures agreed", who: "Priya Shah", when: "Thu 11:45am" },
+      { icon: "tag", what: "Part-exchange valued", who: "Sam Reid", when: "Thu 11:20am" },
+      { icon: "car", what: "Test drive completed", who: "Sam Reid", when: "Thu 11:00am" },
     ]}
   />
 );
@@ -480,13 +497,13 @@ export const RecordMock = () => (
     facts={[
       ["Figures", "Agreed"],
       ["Documents", "Signed"],
-      ["Collection", "Sat 11:00"],
+      ["Car collected", "Sat 11:00"],
     ]}
-    fresh={["Figures", "Documents"]}
+    fresh={["Car collected"]}
     activity={[
+      { icon: "car", what: "Car collected", who: "Priya Shah", when: "Sat 11:00am" },
       { icon: "proposal", what: "Documents signed", who: "Priya Shah", when: "Thu 3:20pm" },
-      { icon: "pound", what: "Figures agreed", who: "Sam Reid", when: "Thu 11:45am" },
-      { icon: "car", what: "Test drive completed", who: "Sam Reid", when: "Thu 11:00am" },
+      { icon: "pound", what: "Figures agreed", who: "Priya Shah", when: "Thu 11:45am" },
     ]}
   />
 );

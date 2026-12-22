@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 
-/** Accent disc: marks agent activity and progress. */
+/** Accent disc: marks messages and progress. */
 export function Disc({ className = "", style }: { className?: string; style?: CSSProperties }) {
   return <span className={`disc ${className}`} style={style} />;
 }

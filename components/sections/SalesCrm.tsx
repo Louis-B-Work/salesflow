@@ -14,7 +14,7 @@ const last = c.views.length - 1;
 // Matches the .crm-track rules in globals.css.
 const pinned = "(prefers-reduced-motion: no-preference) and (min-width: 48rem) and (min-height: 620px)";
 
-/** Scroll distance to screen position (0 to 3), resting briefly on each screen. */
+/** Scroll distance to screen position (0 to 2), resting briefly on each screen. */
 const settle = (t: number) => {
   const i = Math.min(last - 1, Math.floor(t));
   const f = Math.min(1, Math.max(0, (t - i - 0.12) / 0.76));
@@ -22,7 +22,7 @@ const settle = (t: number) => {
 };
 
 /**
- * How the CRM itself helps the team sell: four screens in a row. From tablets
+ * How the CRM itself helps the team sell: three screens in a row. From tablets
  * up the row holds still while scrolling down slides it sideways. On phones,
  * and with reduced motion, it is a row to swipe.
  */
@@ -90,7 +90,7 @@ export function SalesCrm() {
           <h2 data-reveal className="h-display lg:col-span-6">
             {c.headline}
           </h2>
-          <p data-reveal className="intro text-muted lg:col-span-6 lg:pb-2">
+          <p data-reveal className="intro text-balance text-muted lg:col-span-6 lg:pb-2">
             {c.body}
           </p>
         </div>
@@ -98,7 +98,7 @@ export function SalesCrm() {
         <div ref={track} className="crm-track mt-8 md:mt-12 lg:mt-16">
           <div ref={pin} className="crm-pin">
             {/* Phones: the screen names. From md up: what each screen does for the team. */}
-            <div data-reveal role="tablist" aria-label={c.headline} onKeyDown={onKeyDown} className="crm-tabs relative flex shrink-0 justify-between md:grid md:grid-cols-4">
+            <div data-reveal role="tablist" aria-label={c.headline} onKeyDown={onKeyDown} className="crm-tabs relative flex shrink-0 justify-between md:grid md:grid-cols-3">
               {c.views.map((v, i) => (
                 <button
                   key={v.screen}

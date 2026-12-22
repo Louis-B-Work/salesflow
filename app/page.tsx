@@ -1,4 +1,4 @@
-import { Agents } from "@/components/sections/Agents";
+import { AiPanel } from "@/components/sections/AiPanel";
 import { Comparison } from "@/components/sections/Comparison";
 import { Demo } from "@/components/sections/Demo";
 import { Footer } from "@/components/sections/Footer";
@@ -26,9 +26,9 @@ export default function Home() {
         <HeroStage />
         <div className="stage-next bg-bg">
           <Problem />
-          <SalesCrm />
-          <Agents />
           <HowItWorks />
+          <AiPanel />
+          <SalesCrm />
           <Comparison />
           <Proof />
           <Pricing />

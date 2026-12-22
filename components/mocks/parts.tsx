@@ -2,11 +2,11 @@ import type { ReactNode } from "react";
 import { Disc } from "@/components/Wordmark";
 
 /** Chat message. `short` is the wording phones show instead. */
-export function Bubble({ from, short, children }: { from: "buyer" | "agent"; short?: string; children: ReactNode }) {
+export function Bubble({ from, short, children }: { from: "buyer" | "dealer"; short?: string; children: ReactNode }) {
   return (
     <p
       className={`w-fit max-w-[84%] rounded-2xl px-3.5 py-2.5 text-[0.875rem] leading-snug ${
-        from === "agent" ? "ml-auto rounded-br-md bg-primary text-on-primary" : "rounded-bl-md bg-surface-2 text-ink"
+        from === "dealer" ? "ml-auto rounded-br-md bg-primary text-on-primary" : "rounded-bl-md bg-surface-2 text-ink"
       }`}
     >
       {short ? (
@@ -21,7 +21,8 @@ export function Bubble({ from, short, children }: { from: "buyer" | "agent"; sho
   );
 }
 
-export function AgentNote({ children }: { children: ReactNode }) {
+/** Who sent the message above. */
+export function SentNote({ children }: { children: ReactNode }) {
   return (
     <p className="flex items-center justify-end gap-1.5 text-[0.75rem] font-semibold text-muted">
       <Disc className="h-2.5 w-2.5" />

@@ -49,7 +49,7 @@ export function HowItWorks() {
     <section ref={root} id="how-it-works" className="bg-surface-2">
       {/* Pinned version: desktop, motion allowed */}
       <div className="how-pinned">
-        <div className="how-track h-[340svh]">
+        <div className="how-track h-[480svh]">
           <div className="sticky top-0 flex h-svh items-center">
             <div className="wrap grid grid-cols-2 items-center gap-16 pt-16 xl:gap-24">
               <div>
@@ -64,12 +64,12 @@ export function HowItWorks() {
                     {c.steps.map((s, i) => (
                       <li key={s.title}>
                         <button type="button" onClick={() => goTo(i)} aria-current={active === i ? "step" : undefined} className="block w-full text-left">
-                          <span className={`block text-xl font-semibold leading-snug transition-colors duration-300 ${active === i ? "text-ink" : "text-muted"}`}>{s.title}</span>
-                          <span className="block text-[0.9375rem] text-muted">{s.when}</span>
+                          <span className={`text-xl font-semibold leading-snug transition-colors duration-300 ${active === i ? "text-ink" : "text-muted"}`}>{s.title}</span>
+                          <span className="ml-3 text-[0.9375rem] text-muted">{s.when}</span>
                         </button>
                         <div className={`grid transition-[grid-template-rows,opacity] duration-400 ease-flow ${active === i ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
                           <p className="max-w-[30rem] overflow-hidden text-muted">
-                            <span className="block pt-2">{s.text}</span>
+                            <span className="block pt-1">{s.text}</span>
                           </p>
                         </div>
                       </li>
