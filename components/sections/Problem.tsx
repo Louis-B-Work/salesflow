@@ -2,18 +2,16 @@ import { Timeline } from "@/components/Timeline";
 import { ButtonLink } from "@/components/ui";
 import { hero, nav, problem as c } from "@/content/site";
 
-const labelClass = "w-fit rounded-full px-5 py-2 text-[clamp(1.0625rem,1.1vw,1.375rem)] font-semibold";
-
 /** Section title made of phrases that stay whole. The last one always starts a new line. */
-function PhraseTitle({ phrases, className = "" }: { phrases: string[]; className?: string }) {
+function PhraseTitle({ phrases, endClass = "" }: { phrases: string[]; endClass?: string }) {
   return (
-    <h2 data-reveal className={`h-display ${className}`}>
+    <h2 data-reveal className="h-display">
       {phrases.slice(0, -1).map((phrase) => (
         <span key={phrase}>
           <span className="inline-block whitespace-nowrap">{phrase}</span>{" "}
         </span>
       ))}
-      <span className="block">{phrases.at(-1)}</span>
+      <span className={`block ${endClass}`}>{phrases.at(-1)}</span>
     </h2>
   );
 }
@@ -27,14 +25,15 @@ export function Problem() {
         <p data-reveal className="lede mt-6 max-w-[42em] text-muted lg:mt-8">
           {c.body}
         </p>
-        <p data-reveal className={`mb-9 mt-14 border border-line bg-surface lg:mb-5 lg:mt-20 ${labelClass}`}>{c.label}</p>
+        <p data-reveal className="mb-8 mt-14 text-[clamp(1.5rem,2vw,2.35rem)] font-semibold leading-tight tracking-[-0.03em] lg:mb-6 lg:mt-24">
+          {c.label}
+        </p>
         <Timeline label={c.label} steps={c.steps} breakLabel={c.breakLabel} />
       </section>
 
       <section className="bg-deep text-on-deep">
         <div className="section-y wrap">
-          <p data-reveal className={`bg-deep-accent text-deep ${labelClass}`}>{c.solved.label}</p>
-          <PhraseTitle phrases={c.solved.headline} className="mt-6 lg:mt-8" />
+          <PhraseTitle phrases={c.solved.headline} endClass="text-deep-accent" />
           <div className="mt-14 lg:mt-20">
             <Timeline label={c.solved.label} steps={c.solved.steps} />
           </div>

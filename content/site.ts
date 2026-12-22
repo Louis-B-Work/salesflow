@@ -109,7 +109,7 @@ export const problem = {
   // The same night again, step for step, with an unbroken flow.
   solved: {
     label: "With SalesFlow",
-    headline: ["Same Sunday, 9pm.", "SalesFlow answers."],
+    headline: ["The same Sunday,", "with SalesFlow."],
     steps: [
       {
         time: "Sunday, 9:41pm",
