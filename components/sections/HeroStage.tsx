@@ -87,6 +87,7 @@ export function HeroStage() {
       </section>
 
       <div className="stage-track">
+        <div id="crm" className="stage-rest" />
         <div className="stage-view">
           <div className="stage-deck">
             <div className="stage-back stage-back-2 absolute inset-0 rounded-[36px] bg-surface-2 md:rounded-[56px]" />

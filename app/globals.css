@@ -254,6 +254,12 @@
   position: relative;
   z-index: 10;
 }
+/* Where "See how it flows" lands: the card has settled, the next section is not in yet */
+.stage-rest {
+  position: absolute;
+  top: 0;
+  scroll-margin-top: -6rem; /* cancels the space kept for the navbar */
+}
 .stage-view {
   position: relative;
   min-height: 100svh;
@@ -281,6 +287,9 @@
   }
   .js .stage-track {
     height: 240svh;
+  }
+  .js .stage-rest {
+    top: 37svh;
   }
   .js .stage-view {
     position: sticky;
@@ -401,6 +410,9 @@
 @media (width < 48rem) and (prefers-reduced-motion: no-preference) {
   .js .stage-track {
     height: 215svh;
+  }
+  .js .stage-rest {
+    top: 12svh;
   }
   .js .stage-view {
     display: flex;

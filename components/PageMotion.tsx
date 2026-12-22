@@ -37,8 +37,19 @@ export function PageMotion() {
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
+    // The hero button plays the card animation on the way, so it eases in and out.
+    const onClick = (e: MouseEvent) => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      if (!(e.target as Element).closest?.('a[href="#crm"]')) return;
+      e.preventDefault();
+      e.stopPropagation();
+      lenis.scrollTo("#crm", { duration: 1.3, easing: gsap.parseEase("sine.inOut") });
+    };
+    document.addEventListener("click", onClick);
+
     return () => {
       io.disconnect();
+      document.removeEventListener("click", onClick);
       gsap.ticker.remove(tick);
       lenis.destroy();
     };

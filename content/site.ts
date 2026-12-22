@@ -69,7 +69,7 @@ export const hero = {
   headline: "Keep every enquiry in flow.",
   body: "The dealer CRM with three AI agents that answer every enquiry in seconds.",
   primary: { label: "Book a demo", href: "#demo" },
-  secondary: { label: "See how it flows", href: "#how-it-works" },
+  secondary: { label: "See how it flows", href: "#crm" },
   // Shown either side of the CRM window, top to bottom.
   chips: {
     left: ["Replied in 6s", "Part-exchange noted"],

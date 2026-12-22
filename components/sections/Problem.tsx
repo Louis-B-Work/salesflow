@@ -27,7 +27,7 @@ export function Problem() {
             <ButtonLink href={nav.cta.href} variant="onDeep">
               {nav.cta.label}
             </ButtonLink>
-            <ButtonLink href={hero.secondary.href} variant="quietOnDeep">
+            <ButtonLink href="#how-it-works" variant="quietOnDeep">
               {hero.secondary.label}
             </ButtonLink>
           </div>
