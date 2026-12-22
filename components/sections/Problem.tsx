@@ -2,7 +2,7 @@ import { Timeline, timelineLabel } from "@/components/Timeline";
 import { ButtonLink, PhraseTitle, Sentences } from "@/components/ui";
 import { hero, nav, problem as c } from "@/content/site";
 
-/** The same Sunday night twice: the flow breaks without SalesFlow, then holds with it. */
+/** The same Sunday night twice: the flow breaks without salesflow, then holds with it. */
 export function Problem() {
   return (
     <>

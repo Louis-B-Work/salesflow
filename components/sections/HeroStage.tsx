@@ -73,7 +73,7 @@ export function HeroStage() {
         <DotField className="[mask-image:radial-gradient(60%_42%_at_50%_34%,rgb(0_0_0/0.12)_45%,black)]" />
         <div className="hero-copy wrap relative flex flex-1 flex-col items-center justify-center pb-10 pt-32 text-center">
           <h1 className="whitespace-nowrap text-[clamp(1.4rem,min(7.1vw,1.4rem+2.7vw),4.75rem)] font-semibold leading-[1.04] tracking-[-0.04em]">
-            <span className="sr-only">SalesFlow. </span>
+            <span className="sr-only">salesflow. </span>
             {hero.headline}
           </h1>
           <p className="lede mt-5 max-w-[26em] text-balance text-muted">{hero.body}</p>

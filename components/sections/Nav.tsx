@@ -30,7 +30,7 @@ export function Nav() {
         }`}
       >
         <div className="flex h-16 items-center justify-between gap-3 pl-5 pr-2 lg:h-[4.5rem] lg:pl-7 lg:pr-3 xl:grid xl:grid-cols-[1fr_auto_1fr]">
-          <a href="#main" aria-label="SalesFlow, back to top" className="justify-self-start py-2">
+          <a href="#main" aria-label="salesflow, back to top" className="justify-self-start py-2">
             <Logo />
           </a>
           <nav aria-label="Main" className="hidden items-center text-[1.0625rem] font-semibold lg:flex xl:gap-1 xl:text-[1.1875rem]">
