@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
-import { Cross } from "@/components/ui";
-import { problem as c } from "@/content/site";
+import { ButtonLink, CtaRow, Cross } from "@/components/ui";
+import { hero, problem as c } from "@/content/site";
 
 const BREAK = 1; // index of the step where the flow breaks
 const last = c.steps.length - 1;
@@ -83,6 +83,14 @@ export function Problem() {
           </li>
         ))}
       </ol>
+
+      <div className="mt-16 lg:mt-24">
+        <CtaRow text={c.cta}>
+          <ButtonLink href={hero.secondary.href} variant="quiet">
+            {hero.secondary.label}
+          </ButtonLink>
+        </CtaRow>
+      </div>
     </section>
   );
 }

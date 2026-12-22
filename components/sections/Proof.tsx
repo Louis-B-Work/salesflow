@@ -1,7 +1,8 @@
 import type { CSSProperties } from "react";
 import { CountUp } from "@/components/CountUp";
 import { DotField } from "@/components/DotField";
-import { proof as c } from "@/content/site";
+import { ButtonLink } from "@/components/ui";
+import { nav, proof as c } from "@/content/site";
 
 export function Proof() {
   return (
@@ -12,9 +13,12 @@ export function Proof() {
           <h2 data-reveal className="h-display lg:col-span-7">
             {c.headline}
           </h2>
-          <p data-reveal className="lede text-on-deep-muted lg:col-span-5 lg:col-start-8">
-            {c.body}
-          </p>
+          <div data-reveal className="lg:col-span-5">
+            <p className="lede text-balance text-on-deep-muted">{c.body}</p>
+            <ButtonLink href={nav.cta.href} variant="onDeep" className="mt-6">
+              {nav.cta.label}
+            </ButtonLink>
+          </div>
         </div>
         <dl className="mt-16 grid gap-10 md:grid-cols-[1.7fr_1fr_1fr] lg:mt-28 lg:gap-14">
           {c.stats.map((s, i) => (

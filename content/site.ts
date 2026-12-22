@@ -70,7 +70,11 @@ export const hero = {
   body: "The dealer CRM with three AI agents inside. They answer enquiries in seconds, day or night, and pass ready buyers to your sales team.",
   primary: { label: "Book a demo", href: "#demo" },
   secondary: { label: "See how it flows", href: "#how-it-works" },
-  chips: ["Replied in 6s", "Test drive booked", "Part-exchange noted"],
+  // Shown either side of the CRM window, top to bottom.
+  chips: {
+    left: ["Replied in 6s", "Part-exchange noted"],
+    right: ["Test drive booked", "Follow-up scheduled", "Sam Reid briefed"],
+  },
 };
 
 export const problem = {
@@ -101,6 +105,7 @@ export const problem = {
       text: "Your team gets back to them, but they may already have bought from a dealer who answered first.",
     },
   ],
+  cta: "SalesFlow replies in seconds, even on a Sunday night.",
 };
 
 export const whatYouGet = {
@@ -138,6 +143,7 @@ export const whatYouGet = {
 
 export const howItWorks = {
   headline: "Follow one enquiry from first message to test drive.",
+  cta: "Want to see this on one of your own enquiries?",
   body: "Priya has one conversation. Behind it, three agents and your sales team share the same record.",
   steps: [
     {
@@ -186,7 +192,7 @@ export const comparison = {
 
 export const proof = {
   headline: "Already working with real car buyers.",
-  body: "The agents learned the job inside Car\u00a0Finance\u00a0247, which talks to car buyers every day about the car they want and how to pay for it. A finance enquiry isn't a showroom enquiry, but it is the same buyer on the same clock. Whoever replies first usually wins.",
+  body: "The agents learned the job inside Car\u00a0Finance\u00a0247.",
   stats: [
     { value: 40000, prefix: "", suffix: "+", label: "car-buyer conversations handled by the agents each month" },
     { value: 70, prefix: "", suffix: "%", label: "of those conversations turn into a lead" },

@@ -1,18 +1,34 @@
 import type { ReactNode } from "react";
+import { nav } from "@/content/site";
 
 const styles = {
   primary: "bg-primary text-on-primary hover:opacity-90",
   quiet: "border border-line bg-surface text-ink hover:bg-surface-2",
+  onDeep: "bg-deep-accent text-deep hover:opacity-90",
+  onAccent: "bg-on-accent text-accent hover:opacity-90",
 };
 
 export const buttonClass = (variant: keyof typeof styles = "primary") =>
   `inline-flex h-12 items-center justify-center whitespace-nowrap rounded-full px-6 text-base font-semibold transition duration-200 active:scale-[0.98] ${styles[variant]}`;
 
-export function ButtonLink({ href, variant, children }: { href: string; variant?: keyof typeof styles; children: ReactNode }) {
+export function ButtonLink({ href, variant, className = "", children }: { href: string; variant?: keyof typeof styles; className?: string; children: ReactNode }) {
   return (
-    <a href={href} className={buttonClass(variant)}>
+    <a href={href} className={`${buttonClass(variant)} ${className}`}>
       {children}
     </a>
+  );
+}
+
+/** Closing line of a section with a demo button beside it. */
+export function CtaRow({ text, children }: { text: string; children?: ReactNode }) {
+  return (
+    <div data-reveal className="flex flex-col gap-6 border-t border-line pt-8 md:flex-row md:items-center md:justify-between lg:pt-10">
+      <p className="text-balance text-[clamp(1.5rem,2vw,2.35rem)] font-semibold leading-tight tracking-[-0.03em]">{text}</p>
+      <div className="flex shrink-0 flex-wrap gap-3">
+        <ButtonLink href={nav.cta.href}>{nav.cta.label}</ButtonLink>
+        {children}
+      </div>
+    </div>
   );
 }
 

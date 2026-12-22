@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef, useState } from "react";
 import { mocks } from "@/components/mocks";
 import { ProductFrame } from "@/components/ProductFrame";
+import { CtaRow } from "@/components/ui";
 import { Disc } from "@/components/Wordmark";
 import { howItWorks as c, screens } from "@/content/site";
 
@@ -125,6 +126,10 @@ export function HowItWorks() {
             </li>
           ))}
         </ol>
+      </div>
+
+      <div className="wrap pb-16 lg:pb-24">
+        <CtaRow text={c.cta} />
       </div>
     </section>
   );

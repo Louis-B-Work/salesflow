@@ -13,8 +13,12 @@ import { hero, screens } from "@/content/site";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-// Sit just over the edge of the CRM window, near its top, in the order of hero.chips.
-const chipSpots = ["right-full -mr-1.5 top-[9%]", "left-full -ml-4 top-[16%]", "right-full -mr-1.5 top-[25%] 2xl:mr-4"];
+// Same heights and the same gap on both sides, so the chips stay evenly spaced.
+const chipRows = ["top-[13%]", "top-[40%]", "top-[67%]"];
+const chipSides = {
+  left: "right-full mr-3.5 2xl:mr-8 min-[112rem]:mr-14",
+  right: "left-full ml-3.5 2xl:ml-8 min-[112rem]:ml-14",
+};
 
 export function HeroStage() {
   const root = useRef<HTMLDivElement>(null);
@@ -44,7 +48,7 @@ export function HeroStage() {
           .fromTo(".stage-card", { rotate: -7, scale: 0.74, yPercent: 0, borderRadius: 56 }, { rotate: 0, scale: 1, yPercent: 0, borderRadius: 0 }, 0)
           .fromTo(".stage-back-1", { rotate: 5, scale: 0.72, yPercent: -4 }, { rotate: 0, scale: 0.94, yPercent: 0 }, 0)
           .fromTo(".stage-back-2", { rotate: -10, scale: 0.7, yPercent: 0 }, { rotate: 0, scale: 0.9, yPercent: 0 }, 0)
-          .fromTo(".stage-chip", { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.22, stagger: 0.07 }, 0.64)
+          .fromTo(".stage-chip", { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.22, stagger: 0.035 }, 0.64)
           .fromTo(".hero-copy", { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: -50, duration: 0.45 }, 0.05);
       });
       return () => ScrollTrigger.removeEventListener("refreshInit", fit);
@@ -79,7 +83,7 @@ export function HeroStage() {
           <div className="stage-card relative flex min-h-svh items-center justify-center overflow-hidden bg-deep px-4 pb-10 pt-24 will-change-transform sm:px-8">
             <DotField dot="--deep-line" base="--deep-line" />
             {/* From xl, leaves room either side for the chips */}
-            <div className="relative w-full max-w-[68rem] xl:max-w-[min(68rem,calc(100vw-23rem))]">
+            <div className="relative w-full max-w-[68rem] xl:max-w-[min(68rem,calc(100vw-23.75rem))] 2xl:max-w-[min(68rem,calc(100vw-31rem))]">
               <ProductFrame
                 screen={screens.inbox}
                 className="h-[min(38rem,calc(100svh-9.5rem))]"
@@ -91,15 +95,17 @@ export function HeroStage() {
               >
                 <InboxMock />
               </ProductFrame>
-              {hero.chips.map((c, i) => (
-                <p
-                  key={c}
-                  aria-hidden="true"
-                  className={`stage-chip absolute hidden items-center whitespace-nowrap gap-2 rounded-full bg-deep-accent px-4 py-3 text-[0.9375rem] font-semibold text-deep shadow-[0_16px_40px_-12px_rgb(0_0_0/0.45)] xl:flex ${chipSpots[i]}`}
-                >
-                  {c}
-                </p>
-              ))}
+              {(["left", "right"] as const).map((side) =>
+                hero.chips[side].map((c, i) => (
+                  <p
+                    key={c}
+                    aria-hidden="true"
+                    className={`stage-chip absolute hidden whitespace-nowrap rounded-full bg-deep-accent px-3.5 py-3 text-[0.875rem] font-semibold text-deep shadow-[0_16px_40px_-12px_rgb(0_0_0/0.45)] xl:block 2xl:px-5 2xl:text-base ${chipSides[side]} ${chipRows[i]}`}
+                  >
+                    {c}
+                  </p>
+                )),
+              )}
             </div>
           </div>
         </div>

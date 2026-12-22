@@ -1,9 +1,9 @@
 import type { CSSProperties } from "react";
 import { PipelineMock } from "@/components/mocks";
 import { ProductFrame } from "@/components/ProductFrame";
-import { Tick } from "@/components/ui";
+import { ButtonLink, Tick } from "@/components/ui";
 import { Disc } from "@/components/Wordmark";
-import { screens, whatYouGet as c } from "@/content/site";
+import { nav, screens, whatYouGet as c } from "@/content/site";
 
 /** Small picture of what each agent does, in the same order as the copy. */
 const vignettes = [
@@ -76,9 +76,14 @@ export function WhatYouGet() {
           </article>
         ))}
 
-        <div data-reveal className="flex flex-col justify-between gap-3 rounded-[1.75rem] bg-accent p-6 text-on-accent sm:p-8 lg:col-span-3 lg:flex-row lg:items-center">
-          <p className="text-2xl font-semibold leading-tight tracking-[-0.025em]">{c.rule.title}</p>
-          <p className="lg:max-w-[26rem]">{c.rule.text}</p>
+        <div data-reveal className="flex flex-col justify-between gap-5 rounded-[1.75rem] bg-accent p-6 text-on-accent sm:p-8 lg:col-span-3 lg:flex-row lg:items-center">
+          <div>
+            <p className="text-2xl font-semibold leading-tight tracking-[-0.025em]">{c.rule.title}</p>
+            <p className="mt-1.5 text-[1.0625rem]">{c.rule.text}</p>
+          </div>
+          <ButtonLink href={nav.cta.href} variant="onAccent">
+            {nav.cta.label}
+          </ButtonLink>
         </div>
       </div>
     </section>
