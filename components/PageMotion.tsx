@@ -33,7 +33,17 @@ export function PageMotion() {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return () => io.disconnect();
 
     gsap.registerPlugin(ScrollTrigger);
-    const lenis = new Lenis({ lerp: 0.16, anchors: true });
+    // Touch screens scroll natively. Lenis's own touch listeners would make the
+    // browser wait for the page on every swipe, so they go on an unused element
+    // and it only runs the scrolls that links start.
+    const touch = matchMedia("(pointer: coarse)").matches;
+    const lenis = new Lenis({ lerp: 0.16, anchors: true, ...(touch && { eventsTarget: document.createElement("div") }) });
+    const onTouch = () => {
+      if (lenis.isScrolling !== "smooth") return;
+      lenis.stop(); // a finger down takes over from a link's scroll
+      lenis.start();
+    };
+    if (touch) addEventListener("touchstart", onTouch, { passive: true });
     lenis.on("scroll", ScrollTrigger.update);
     const tick = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(tick);
@@ -45,13 +55,14 @@ export function PageMotion() {
       if (!(e.target as Element).closest?.('a[href="#crm"]')) return;
       e.preventDefault();
       e.stopPropagation();
-      lenis.scrollTo("#crm", { duration: 1.3, easing: gsap.parseEase("sine.inOut") });
+      lenis.scrollTo("#crm", { duration: matchMedia("(width < 48rem)").matches ? 0.8 : 1.3, easing: gsap.parseEase("sine.inOut") });
     };
     document.addEventListener("click", onClick);
 
     return () => {
       io.disconnect();
       document.removeEventListener("click", onClick);
+      removeEventListener("touchstart", onTouch);
       gsap.ticker.remove(tick);
       lenis.destroy();
     };

@@ -35,7 +35,8 @@ export function HeroStage() {
         if (!conditions?.motion) return;
         // Card rises tilted, straightens and fills the screen. Finishes 0.35
         // of a screen after it reaches the top, then holds until covered.
-        // On phones it stays a rounded card above the wordmark, and settles sooner.
+        // On phones it stays a rounded card above the wordmark. It starts moving with
+        // the first swipe, travels a little faster than the page and settles sooner.
         const { phone } = conditions;
         const card = root.current?.querySelector<HTMLElement>(".stage-card");
         const restScale = () => {
@@ -49,15 +50,15 @@ export function HeroStage() {
             defaults: { ease: "none", duration: 1 },
             scrollTrigger: {
               trigger: ".stage-track",
-              start: "top bottom",
-              end: () => `+=${innerHeight * (phone ? 1.1 : 1.35)}`,
+              start: phone ? 0 : "top bottom",
+              end: () => `+=${innerHeight * (phone ? 0.68 : 1.35)}`,
               scrub: true,
               invalidateOnRefresh: true,
             },
           })
-          .fromTo(".stage-card", { rotate: -7, scale: 0.74, yPercent: 0, borderRadius: phone ? 36 : 56 }, { rotate: 0, scale: restScale, yPercent: 0, borderRadius: phone ? 28 : 0 }, 0)
-          .fromTo(".stage-back-1", { rotate: 5, scale: 0.72, yPercent: -4 }, { rotate: 0, scale: () => 0.94 * restScale(), yPercent: 0 }, 0)
-          .fromTo(".stage-back-2", { rotate: -10, scale: 0.7, yPercent: 0 }, { rotate: 0, scale: () => 0.9 * restScale(), yPercent: 0 }, 0)
+          .fromTo(".stage-card", { rotate: -7, scale: 0.74, yPercent: phone ? 25 : 0, borderRadius: phone ? 36 : 56 }, { rotate: 0, scale: restScale, yPercent: 0, borderRadius: phone ? 28 : 0 }, 0)
+          .fromTo(".stage-back-1", { rotate: 5, scale: 0.72, yPercent: phone ? 21 : -4 }, { rotate: 0, scale: () => 0.94 * restScale(), yPercent: 0 }, 0)
+          .fromTo(".stage-back-2", { rotate: -10, scale: 0.7, yPercent: phone ? 25 : 0 }, { rotate: 0, scale: () => 0.9 * restScale(), yPercent: 0 }, 0)
           .fromTo(".stage-chip", { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.22, stagger: 0.035 }, 0.64)
           .fromTo(".hero-copy", { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: -50, duration: 0.45 }, 0.05);
       });
@@ -93,7 +94,8 @@ export function HeroStage() {
             <div className="stage-back stage-back-2 absolute inset-0 rounded-[36px] bg-surface-2 md:rounded-[56px]" />
             <div className="stage-back stage-back-1 absolute inset-0 rounded-[36px] bg-accent md:rounded-[56px]" />
             <div className="stage-card relative flex items-center justify-center overflow-hidden bg-deep p-3.5 will-change-transform max-md:rounded-[28px] md:min-h-svh md:px-8 md:pb-10 md:pt-24">
-              <DotField dot="--deep-line" base="--deep-line" />
+              {/* Phones have no room around the window for these */}
+              <DotField dot="--deep-line" base="--deep-line" className="max-md:hidden" />
               {/* From xl, leaves room either side for the chips */}
               <div className="relative w-full max-w-[68rem] xl:max-w-[min(68rem,calc(100vw-23.75rem))] 2xl:max-w-[min(68rem,calc(100vw-31rem))]">
                 <ProductFrame
