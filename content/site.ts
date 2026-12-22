@@ -67,7 +67,7 @@ export const nav = {
 
 export const hero = {
   headline: "Keep every enquiry in flow.",
-  body: "SalesFlow is the dealer CRM with three AI agents inside. They reply to car enquiries in seconds, day or night, stay in touch until the buyer is ready to visit, then pass them to your sales team.",
+  body: "The dealer CRM with three AI agents inside. They answer enquiries in seconds, day or night, and pass ready buyers to your sales team.",
   primary: { label: "Book a demo", href: "#demo" },
   secondary: { label: "See how it flows", href: "#how-it-works" },
   chips: ["Replied in 6s", "Test drive booked, Thu 10:30", "Part-exchange noted"],

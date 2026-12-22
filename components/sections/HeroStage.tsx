@@ -51,23 +51,16 @@ export function HeroStage() {
     { scope: root },
   );
 
-  // Lets the disc catch the light from wherever the cursor is.
-  const onPointerMove = (e: React.PointerEvent<HTMLElement>) => {
-    const el = e.currentTarget;
-    el.style.setProperty("--dx", `${20 + (e.clientX / innerWidth) * 60}%`);
-    el.style.setProperty("--dy", `${15 + (e.clientY / innerHeight) * 55}%`);
-  };
-
   return (
     <div ref={root} className="relative">
-      <section onPointerMove={onPointerMove} className="stage-hero flex min-h-svh flex-col overflow-hidden">
+      <section className="stage-hero flex min-h-svh flex-col overflow-hidden">
         <DotField className="[mask-image:radial-gradient(60%_42%_at_50%_34%,rgb(0_0_0/0.12)_45%,black)]" />
-        <div className="hero-copy wrap relative flex flex-1 flex-col items-center justify-center pb-8 pt-28 text-center">
-          <h1 className="max-w-[16ch] text-[clamp(2.25rem,4vw,3.5rem)] font-semibold leading-[1.04] tracking-[-0.035em]">
+        <div className="hero-copy wrap relative flex flex-1 flex-col items-center justify-center pb-10 pt-32 text-center">
+          <h1 className="whitespace-nowrap text-[clamp(1.4rem,min(7.1vw,1.4rem+2.7vw),4.75rem)] font-semibold leading-[1.04] tracking-[-0.04em]">
             <span className="sr-only">SalesFlow. </span>
             {hero.headline}
           </h1>
-          <p className="lede mt-5 max-w-[36rem] text-muted">{hero.body}</p>
+          <p className="lede mt-5 max-w-[42rem] text-balance text-muted">{hero.body}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <ButtonLink href={hero.primary.href}>{hero.primary.label}</ButtonLink>
             <ButtonLink href={hero.secondary.href} variant="quiet">
@@ -75,7 +68,7 @@ export function HeroStage() {
             </ButtonLink>
           </div>
         </div>
-        <Wordmark animate className="relative pb-[2.2vw]" />
+        <Wordmark animate className="relative" />
       </section>
 
       <div className="stage-track">

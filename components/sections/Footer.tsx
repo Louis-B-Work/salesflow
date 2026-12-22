@@ -24,7 +24,7 @@ export function Footer() {
           ))}
         </ul>
       </div>
-      <Wordmark className="pb-[2.2vw] pt-6" />
+      <Wordmark className="pt-6" />
     </footer>
   );
 }

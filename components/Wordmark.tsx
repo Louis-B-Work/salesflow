@@ -1,11 +1,14 @@
 import type { CSSProperties } from "react";
 
-/** The accent disc: the "o" in flow, the logo mark and the agent status dot. */
+/** Accent disc: marks agent activity and progress. */
 export function Disc({ className = "", style }: { className?: string; style?: CSSProperties }) {
   return <span className={`disc ${className}`} style={style} />;
 }
 
-/** Full-bleed wordmark. Decorative: the page name is given in text elsewhere. */
+/**
+ * Full-bleed wordmark. Runs slightly off the left, right and bottom edges, so
+ * its parent must clip overflow. Decorative: the name is given in text elsewhere.
+ */
 export function Wordmark({ animate = false, className = "" }: { animate?: boolean; className?: string }) {
   const letters = (word: string, from: number) =>
     [...word].map((l, i) => (
@@ -23,9 +26,7 @@ export function Wordmark({ animate = false, className = "" }: { animate?: boolea
       <div className="wordmark">
         <span>{letters("sales", 0)}</span>
         <span>
-          {letters("fl", 5)}
-          <Disc className={animate ? "drop-in" : ""} />
-          {letters("w", 8)}
+          {letters("flow", 5)}
         </span>
       </div>
     </div>
@@ -34,9 +35,6 @@ export function Wordmark({ animate = false, className = "" }: { animate?: boolea
 
 export function Logo() {
   return (
-    <span className="inline-flex items-baseline text-[1.6rem] font-semibold leading-none tracking-[-0.045em]">
-      salesfl
-      <Disc className="mx-[0.05em] h-[0.53em] w-[0.53em]" />w
-    </span>
+    <span className="block pb-[0.12em] text-[1.75rem] font-semibold leading-none tracking-[-0.045em] xl:text-[2rem]">salesflow</span>
   );
 }

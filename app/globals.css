@@ -217,10 +217,15 @@
   justify-content: center;
   font-weight: 600;
   line-height: 0.78;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.045em;
   white-space: nowrap;
   user-select: none;
-  font-size: 25.5cqw;
+  font-size: 26.6cqw;
+  /* Drops the baseline just past the bottom edge */
+  margin-bottom: -0.068em;
+  /* Evens out the side bearings so left and right bleed match */
+  position: relative;
+  left: -0.017em;
 }
 .disc {
   --hi: color-mix(in oklab, var(--accent), white 45%);
@@ -230,21 +235,22 @@
   border-radius: 999px;
   background: var(--accent);
 }
-.wordmark .disc,
 .disc-ball {
-  background: radial-gradient(circle at var(--dx, 34%) var(--dy, 28%), var(--hi), var(--accent) 52%, var(--lo));
-}
-.wordmark .disc {
-  width: 0.545em;
-  height: 0.545em;
-  margin: 0 0.035em -0.012em 0.03em;
+  background: radial-gradient(circle at 34% 28%, var(--hi), var(--accent) 52%, var(--lo));
 }
 @media (max-width: 639px) {
   .wordmark-stack .wordmark {
     flex-direction: column;
     align-items: stretch;
-    font-size: 48cqw;
-    padding-inline: 0.02em;
+    left: 0;
+    font-size: 50.2cqw;
+  }
+  .wordmark-stack .wordmark > span {
+    margin-left: -0.035em;
+  }
+  /* "flow" is narrower than "sales", so it is set larger to reach both edges */
+  .wordmark-stack .wordmark > span + span {
+    font-size: 1.128em;
   }
 }
 
