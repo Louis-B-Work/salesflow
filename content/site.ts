@@ -50,6 +50,8 @@ export const screens = {
 } satisfies Record<string, Screen>;
 
 export const meta = {
+  tab: "SalesFlow",
+  // Not on the page yet: these two show as preview text when the link is shared.
   title: "SalesFlow | The dealer CRM with three AI agents inside",
   description:
     "SalesFlow is the dealer CRM with three AI agents inside. They reply to car enquiries in seconds, stay in touch until the buyer is ready to visit, then pass them to your sales team.",

@@ -1,14 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { Urbanist } from "next/font/google";
-import { meta } from "@/content/site";
 import { defaultMode, defaultTheme, themeScript } from "@/content/themes";
 import "./globals.css";
 
 const urbanist = Urbanist({ subsets: ["latin"], variable: "--font-urbanist", display: "swap" });
 
 export const metadata: Metadata = {
-  title: meta.title,
-  description: meta.description,
+  // No title or description yet, so shared links show no preview text. PageMotion
+  // names the browser tab. Before launch, add both back from `meta` in content/site.ts.
   // Hidden from search engines while the brand is being explored. Remove before launch.
   robots: { index: false, follow: false },
 };

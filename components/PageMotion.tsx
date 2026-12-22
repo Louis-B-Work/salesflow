@@ -4,6 +4,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { useEffect } from "react";
+import { meta } from "@/content/site";
 
 declare global {
   interface Window {
@@ -15,6 +16,7 @@ declare global {
 export function PageMotion() {
   useEffect(() => {
     window.__sfReady = true;
+    document.title = meta.tab;
 
     const io = new IntersectionObserver(
       (entries) => {

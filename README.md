@@ -52,5 +52,6 @@ Every push to `main` builds the site and publishes it to GitHub Pages ([workflow
 - [ ] Connect the demo form: `onSubmit` in `components/DemoForm.tsx`. It validates but sends nothing. Remove `previewNote` from `content/site.ts` afterwards.
 - [ ] Fill in the footer email, legal line, Privacy and Terms
 - [ ] Remove `robots: { index: false }` from `app/layout.tsx`
+- [ ] Add `title` and `description` back in `app/layout.tsx`, from `meta` in `content/site.ts`. They are left out so shared links show no preview text
 - [ ] Get sign-off to use the Car Finance 247 name and figures
 - [ ] Replace the mock screens
