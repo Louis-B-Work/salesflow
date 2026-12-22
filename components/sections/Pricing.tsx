@@ -1,6 +1,5 @@
 import type { CSSProperties } from "react";
 import { Fold } from "@/components/Fold";
-import { Sentences } from "@/components/ui";
 import { pricing as c } from "@/content/site";
 
 export function Pricing() {
@@ -11,7 +10,7 @@ export function Pricing() {
           {c.headline}
         </h2>
         <p data-reveal className="lede mt-6 max-w-[32rem] text-muted">
-          <Sentences of={c.body} phone={1} />
+          {c.body}
         </p>
       </div>
       <ul className="lg:col-span-5 lg:col-start-8">

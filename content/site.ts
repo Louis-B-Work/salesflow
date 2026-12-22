@@ -232,7 +232,7 @@ export const proof = {
 
 export const pricing = {
   headline: "Big-group capability, priced for a dealership.",
-  body: ["No seven-figure rollout, and no per-user pricing designed for groups ten times your size.", "SalesFlow is priced around what dealers really spend on tools."],
+  body: "Based on what dealers really spend on tools.",
   points: [
     { title: "Live in days", text: "Connect your website, lead providers, inbox and phone. There is no integration project to run." },
     { title: "No seats to count", text: "Every salesperson on every site works with the same three agents, so there is no licence maths." },

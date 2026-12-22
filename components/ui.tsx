@@ -34,10 +34,10 @@ export function PhraseTitle({ phrases, endClass = "" }: { phrases: string[]; end
   );
 }
 
-/** Paragraph sentences. Phones show only the one at index `phone`, to keep the page short. */
-export function Sentences({ of, phone = 0 }: { of: string[]; phone?: number }) {
+/** Paragraph sentences. Phones show only the first, to keep the page short. */
+export function Sentences({ of }: { of: string[] }) {
   return of.map((s, i) => (
-    <span key={s} className={i === phone ? undefined : "max-md:hidden"}>
+    <span key={s} className={i > 0 ? "max-md:hidden" : undefined}>
       {i > 0 && " "}
       {s}
     </span>
