@@ -1,4 +1,4 @@
-import { Timeline } from "@/components/Timeline";
+import { Timeline, timelineLabel } from "@/components/Timeline";
 import { ButtonLink } from "@/components/ui";
 import { hero, nav, problem as c } from "@/content/site";
 
@@ -25,7 +25,7 @@ export function Problem() {
         <p data-reveal className="lede mt-6 max-w-[42em] text-muted lg:mt-8">
           {c.body}
         </p>
-        <p data-reveal className="mb-8 mt-14 text-[clamp(1.5rem,2vw,2.35rem)] font-semibold leading-tight tracking-[-0.03em] lg:mb-6 lg:mt-24">
+        <p data-reveal className={`mb-8 mt-14 lg:mb-6 lg:mt-24 ${timelineLabel}`}>
           {c.label}
         </p>
         <Timeline label={c.label} steps={c.steps} breakLabel={c.breakLabel} />

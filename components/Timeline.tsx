@@ -3,6 +3,9 @@ import { Cross, Tick } from "@/components/ui";
 
 type Step = { time: string; title: string; text: string };
 
+/** Text above the line. Shared so the labels match in size and sit level with each other. */
+export const timelineLabel = "text-[clamp(1.5rem,2vw,2.35rem)] font-semibold leading-tight tracking-[-0.03em]";
+
 const BREAK = 1; // index of the step where the broken flow stops
 
 /** Dots that shrink from one size to another: the flow running out. */
@@ -72,7 +75,7 @@ export function Timeline({ label, steps, breakLabel }: { label: string; steps: S
           </div>
           <div className="lg:mt-7 lg:pr-10">
             {broken && i === BREAK && (
-              <p className="mb-3 w-fit rounded-full bg-danger px-4 py-1.5 text-[0.9375rem] font-semibold text-bg lg:absolute lg:bottom-[calc(100%+1.25rem)] lg:left-0 lg:mb-0">
+              <p className={`mb-3 whitespace-nowrap text-danger lg:absolute lg:bottom-[calc(100%+1.5rem)] lg:left-0 lg:mb-0 ${timelineLabel}`}>
                 {breakLabel}
               </p>
             )}
