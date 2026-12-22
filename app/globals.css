@@ -126,7 +126,27 @@
   color-scheme: dark;
 }
 
+/* Deal stages in the CRM screens. Same meaning in every theme. */
+:root,
+[data-mode="light"] {
+  --st-new: #1a5a85;
+  --st-visit: #855200;
+  --st-deal: #5a3ea6;
+  --st-won: #1c6634;
+}
+[data-mode="dark"] {
+  --st-new: #93cdf3;
+  --st-visit: #f3ca7e;
+  --st-deal: #c9b8ff;
+  --st-won: #97dcaa;
+}
+
 @theme inline {
+  --color-st-new: var(--st-new);
+  --color-st-visit: var(--st-visit);
+  --color-st-deal: var(--st-deal);
+  --color-st-won: var(--st-won);
+  --color-dot: var(--dot);
   --font-sans: var(--font-urbanist), ui-sans-serif, system-ui, sans-serif;
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -243,6 +263,12 @@
 }
 .disc-ball {
   background: radial-gradient(circle at 34% 28%, var(--hi), var(--accent) 52%, var(--lo));
+}
+
+/* CRM status labels: tinted from their own text colour */
+.pill {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  border-color: color-mix(in srgb, currentColor 35%, transparent);
 }
 
 /* ------------------------------------------------------------------ *
@@ -393,7 +419,8 @@
 }
 
 /* These sections bring their own top padding, so links land flush */
-#what-you-get,
+#sales-crm,
+#agents,
 #how-it-works,
 #proof,
 #pricing {
@@ -489,7 +516,8 @@ html:has(.demo-dialog[open]) {
 
 /* Phones: secondary detail folds under its title. Without JS it all shows. */
 @media (width < 48rem) {
-  #what-you-get,
+  #sales-crm,
+  #agents,
   #how-it-works,
   #proof,
   #pricing {

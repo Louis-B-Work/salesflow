@@ -1,10 +1,8 @@
 import type { CSSProperties } from "react";
 import { Fold } from "@/components/Fold";
-import { PipelineMock } from "@/components/mocks";
-import { ProductFrame } from "@/components/ProductFrame";
 import { ButtonLink, Sentences, Tick } from "@/components/ui";
 import { Disc } from "@/components/Wordmark";
-import { nav, screens, whatYouGet as c } from "@/content/site";
+import { agents as c, nav } from "@/content/site";
 
 /** Small picture of what each agent does, in the same order as the copy. */
 const vignettes = [
@@ -36,9 +34,9 @@ const vignettes = [
   </div>,
 ];
 
-export function WhatYouGet() {
+export function Agents() {
   return (
-    <section id="what-you-get" className="section-y wrap">
+    <section id="agents" className="wrap pb-[clamp(4rem,11vw,10rem)]">
       <div className="grid items-end gap-6 lg:grid-cols-12">
         <h2 data-reveal className="h-display lg:col-span-6">
           {c.headline}
@@ -49,26 +47,7 @@ export function WhatYouGet() {
       </div>
 
       <div className="mt-8 grid gap-3 md:mt-12 md:gap-4 lg:mt-16 lg:grid-cols-3 lg:gap-5">
-        <article data-reveal className="grid gap-6 overflow-hidden md:gap-10 rounded-[1.75rem] bg-surface-2 p-6 sm:p-10 lg:col-span-3 lg:grid-cols-2 lg:gap-14">
-          <div>
-            <h3 className="text-[clamp(1.6rem,2.4vw,2.25rem)] font-semibold leading-tight tracking-[-0.03em]">{c.crm.title}</h3>
-            <p className="mt-2 text-muted">{c.crm.body}</p>
-            <ul className="mt-5 divide-y md:mt-8 divide-line border-y border-line">
-              {c.crm.points.map((p) => (
-                <li key={p.title} className="py-1.5 md:py-4">
-                  <Fold as="h4" title={p.title} className="text-lg font-semibold leading-snug">
-                    <p className="text-muted max-md:pb-3">{p.text}</p>
-                  </Fold>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <ProductFrame screen={screens.pipeline} aside="This week" className="h-[17rem] md:h-auto md:min-h-[22rem] md:self-stretch">
-            <PipelineMock />
-          </ProductFrame>
-        </article>
-
-        {c.agents.map((a, i) => (
+        {c.list.map((a, i) => (
           <article key={a.title} data-reveal style={{ "--i": i } as CSSProperties} className="flex flex-col rounded-[1.75rem] border border-line bg-surface px-6 py-3 md:p-8">
             <div aria-hidden="true" className="mb-8 flex min-h-16 items-center max-md:hidden">
               {vignettes[i]}

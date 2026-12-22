@@ -1,3 +1,4 @@
+import { Agents } from "@/components/sections/Agents";
 import { Comparison } from "@/components/sections/Comparison";
 import { Demo } from "@/components/sections/Demo";
 import { Footer } from "@/components/sections/Footer";
@@ -7,7 +8,7 @@ import { Nav } from "@/components/sections/Nav";
 import { Pricing } from "@/components/sections/Pricing";
 import { Problem } from "@/components/sections/Problem";
 import { Proof } from "@/components/sections/Proof";
-import { WhatYouGet } from "@/components/sections/WhatYouGet";
+import { SalesCrm } from "@/components/sections/SalesCrm";
 import { DemoDialog } from "@/components/DemoDialog";
 import { PageMotion } from "@/components/PageMotion";
 
@@ -25,7 +26,8 @@ export default function Home() {
         <HeroStage />
         <div className="stage-next bg-bg">
           <Problem />
-          <WhatYouGet />
+          <SalesCrm />
+          <Agents />
           <HowItWorks />
           <Comparison />
           <Proof />

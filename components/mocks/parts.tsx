@@ -30,46 +30,21 @@ export function AgentNote({ children }: { children: ReactNode }) {
   );
 }
 
-export function Booking({ children }: { children: ReactNode }) {
+export function Booking({ icon = "calendar", children }: { icon?: "calendar" | "tick"; children: ReactNode }) {
   return (
     <p className="flex w-fit items-center gap-2 rounded-full bg-accent px-4 py-2 text-[0.8125rem] font-semibold text-on-accent">
       <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
-        <rect x="1.5" y="2.5" width="11" height="10" rx="2" />
-        <path d="M1.5 6h11M4.5 1v2.5M9.5 1v2.5" />
+        <path d={icon === "tick" ? "m2 7.5 3.5 3.5L12 3.5" : "M3.5 2.5h7a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2M1.5 6h11M4.5 1v2.5M9.5 1v2.5"} />
       </svg>
       {children}
     </p>
   );
 }
 
-export function Avatar({ initials, solid = false }: { initials: string; solid?: boolean }) {
+export function Avatar({ initials, solid = false, small = false }: { initials: string; solid?: boolean; small?: boolean }) {
   return (
-    <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full text-[0.75rem] font-bold ${solid ? "bg-primary text-on-primary" : "bg-surface-2 text-ink"}`}>
+    <span className={`grid shrink-0 place-items-center rounded-full font-bold ${small ? "h-8 w-8 text-[0.6875rem]" : "h-9 w-9 text-[0.75rem]"} ${solid ? "bg-primary text-on-primary" : "bg-surface-2 text-ink"}`}>
       {initials}
     </span>
-  );
-}
-
-// Phones leave these out to keep the card short.
-const wideOnly = ["Source", "Channels"];
-
-export const recordRows = [
-  ["Source", "Website form"],
-  ["Stage", "Qualified"],
-  ["Test drive", "Thu 10:30"],
-  ["Part-exchange", "Guide value on record"],
-  ["Channels", "Form, chat, SMS"],
-];
-
-export function RecordRows() {
-  return (
-    <dl className="divide-y divide-line text-[0.875rem]">
-      {recordRows.map(([k, v]) => (
-        <div key={k} className={`flex justify-between gap-4 py-2.5 ${wideOnly.includes(k) ? "max-md:hidden" : ""}`}>
-          <dt className="text-muted">{k}</dt>
-          <dd className="text-right font-semibold">{v}</dd>
-        </div>
-      ))}
-    </dl>
   );
 }

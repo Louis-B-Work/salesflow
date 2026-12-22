@@ -6,7 +6,7 @@
  */
 
 export type Screen = {
-  /** Path under /public, e.g. "/screens/inbox.png". null shows the coded mock. */
+  /** Path under /public, e.g. "/screens/dashboard.png". null shows the coded mock. */
   src: string | null;
   /** Optional separate image for dark mode. Falls back to `src`. */
   darkSrc?: string | null;
@@ -14,23 +14,46 @@ export type Screen = {
   alt: string;
   /** Text in the frame's title bar. */
   title: string;
+  /** A CRM screen with its own top bar, so the frame shows no title bar. */
+  app?: boolean;
 };
 
 export const screens = {
-  inbox: {
+  conversation: {
     src: null,
-    alt: "SalesFlow inbox: Priya Shah's enquiry answered in 6 seconds and a test drive booked for Thursday at 10:30 with Sam Reid.",
-    title: "Inbox",
+    app: true,
+    alt: "Priya Shah's record in the SalesFlow CRM: the enquiry was answered in 6 seconds and a test drive is booked for Thursday at 10:30 with Sam Reid.",
+    title: "Messages",
   },
-  pipeline: {
+  dashboard: {
     src: null,
-    alt: "SalesFlow pipeline: enquiries grouped by stage, with one stalled enquiry flagged.",
-    title: "Pipeline",
+    app: true,
+    alt: "SalesFlow dashboard: customers, unallocated leads, appointments, priority queue, and the proposals waiting for action.",
+    title: "Dashboard",
+  },
+  customers: {
+    src: null,
+    app: true,
+    alt: "SalesFlow customer list: buyers counted by stage, with overdue test drives and unallocated leads flagged.",
+    title: "Customers",
+  },
+  closing: {
+    src: null,
+    app: true,
+    alt: "Sam Reid sends Priya her documents by WhatsApp from her customer record, and she signs them.",
+    title: "Messages",
+  },
+  report: {
+    src: null,
+    app: true,
+    alt: "SalesFlow sales report: vehicles sold, average selling price, finance penetration and gross profit for the month.",
+    title: "Sales report",
   },
   leadResponse: {
     src: null,
+    app: true,
     alt: "The lead response agent answers Priya's website form and books a test drive.",
-    title: "Website form",
+    title: "Messages",
   },
   webChat: {
     src: null,
@@ -39,12 +62,14 @@ export const screens = {
   },
   followUp: {
     src: null,
+    app: true,
     alt: "The follow-up agent texts Priya the evening before the test drive.",
-    title: "SMS",
+    title: "Messages",
   },
   record: {
     src: null,
-    alt: "Priya's customer record, ready for Sam Reid: source, part-exchange value, channels and stage.",
+    app: true,
+    alt: "Priya's customer record at the Build deal stage, ready for Sam Reid to send the documents to sign.",
     title: "Customer record",
   },
 } satisfies Record<string, Screen>;
@@ -59,7 +84,8 @@ export const meta = {
 
 export const nav = {
   links: [
-    { label: "What you get", href: "#what-you-get" },
+    { label: "The CRM", href: "#sales-crm" },
+    { label: "AI agents", href: "#agents" },
     { label: "How it works", href: "#how-it-works" },
     { label: "Proof", href: "#proof" },
     { label: "Pricing", href: "#pricing" },
@@ -69,7 +95,7 @@ export const nav = {
 
 export const hero = {
   headline: "Keep every enquiry in flow.",
-  body: "The dealer CRM with three AI agents that answer every enquiry in seconds.",
+  body: "The CRM that helps your sales team sell more cars, with three AI agents built in.",
   primary: { label: "Book a demo", href: "#demo" },
   secondary: { label: "See how it flows", href: "#crm" },
   // Shown either side of the CRM window, top to bottom.
@@ -138,20 +164,22 @@ export const problem = {
   },
 };
 
-export const whatYouGet = {
-  headline: "Everything flows into one record.",
-  body: ["The agents work inside the CRM, on the same customer record your sales team uses.", "Nothing slips between the first message, the test drive and the handover."],
-  crm: {
-    title: "A CRM for the showroom floor",
-    body: "Made for sales teams who spend their day on the phone and in the inbox.",
-    points: [
-      { title: "Deals that keep moving", text: "Next steps are created for you, and stalled enquiries get flagged." },
-      { title: "Every channel in one thread", text: "Email, SMS, WhatsApp, web chat, calls and lead providers." },
-      { title: "Straight to the right person", text: "Enquiries route instantly. An agent covers when everyone is on the pitch." },
-      { title: "Reports with a straight answer", text: "See whether you are going to hit the month." },
-    ],
-  },
-  agents: [
+export const salesCrm = {
+  headline: "A CRM built to sell more cars.",
+  body: "See who needs you next, keep every deal moving and close it in one place.",
+  // `tab` is the short name phones show.
+  views: [
+    { screen: "dashboard", tab: "Dashboard", title: "Know who needs you next", text: "Unallocated leads, priority customers and proposals to action, on one screen." },
+    { screen: "customers", tab: "Customers", title: "Spot deals going cold", text: "Every buyer sits in a clear stage, with overdue test drives flagged." },
+    { screen: "closing", tab: "Messages", title: "Close from one record", text: "SMS, WhatsApp, email and documents to sign, without switching apps." },
+    { screen: "report", tab: "Reports", title: "See where the month stands", text: "Cars sold, finance and gross profit, for the group or a single branch." },
+  ] as const,
+};
+
+export const agents = {
+  headline: "Three agents keep it flowing.",
+  body: ["They work inside the CRM, on the same customer record your sales team uses.", "Nothing slips between the first message, the test drive and the handover."],
+  list: [
     {
       title: "Instant lead response",
       text: "Replies to each new enquiry in seconds, confirms the car is still available, qualifies the buyer and books the test drive.",
@@ -172,7 +200,7 @@ export const whatYouGet = {
 };
 
 export const howItWorks = {
-  headline: "Follow one enquiry from first message to test drive.",
+  headline: "Follow one enquiry from first message to sale.",
   cta: "Want to see this on one of your own enquiries?",
   swipe: "Swipe to follow the journey",
   body: "Priya has one conversation. Behind it, three agents and your sales team share the same record.",
@@ -200,9 +228,9 @@ export const howItWorks = {
     },
     {
       agent: "Your sales team",
-      when: "CRM, Thursday 10:25am",
-      title: "Sam walks out already briefed",
-      text: "The whole conversation is waiting on one record. Sam Reid picks up where the agents left off, and Priya repeats nothing.",
+      when: "CRM, Thursday 11:15am",
+      title: "Sam closes the deal in the CRM",
+      text: "The whole conversation is on the record, so Priya repeats nothing. Sam Reid builds the deal, then sends the documents to sign.",
       screen: "record",
     },
   ] as const,
@@ -215,9 +243,9 @@ export const comparison = {
   columns: { them: "Typical dealer CRM plus a bolt-on chatbot", themShort: "CRM plus chatbot", us: "SalesFlow" },
   rows: [
     { text: "Answers every enquiry in seconds, including nights and weekends", short: "Replies in seconds, 24/7" },
+    { text: "Shows your team who to close next, and why", short: "Shows who to close next" },
     { text: "AI agents and sales team share one customer record", short: "One shared record" },
     { text: "Follows up until the buyer is ready to visit, then hands over and stops", short: "Follows up, then hands over" },
-    { text: "Shows your team who to close next, and why", short: "Shows who to close next" },
     { text: "Live in days, with no developer needed", short: "Live in days, no developer" },
   ],
 };

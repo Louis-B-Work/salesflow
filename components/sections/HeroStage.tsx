@@ -5,10 +5,10 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef } from "react";
 import { DotField } from "@/components/DotField";
-import { InboxMock } from "@/components/mocks";
+import { mocks } from "@/components/mocks";
 import { ProductFrame } from "@/components/ProductFrame";
 import { ButtonLink } from "@/components/ui";
-import { Disc, Wordmark } from "@/components/Wordmark";
+import { Wordmark } from "@/components/Wordmark";
 import { hero, screens } from "@/content/site";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -99,15 +99,10 @@ export function HeroStage() {
               {/* From xl, leaves room either side for the chips */}
               <div className="relative w-full max-w-[68rem] xl:max-w-[min(68rem,calc(100vw-23.75rem))] 2xl:max-w-[min(68rem,calc(100vw-31rem))]">
                 <ProductFrame
-                  screen={screens.inbox}
+                  screen={screens.conversation}
                   className="md:h-[min(38rem,calc(100svh-9.5rem))]"
-                  aside={
-                    <span className="flex items-center gap-1.5">
-                      <Disc className="h-2.5 w-2.5" />3 agents working
-                    </span>
-                  }
                 >
-                  <InboxMock />
+                  <mocks.conversation />
                 </ProductFrame>
                 {(["left", "right"] as const).map((side) =>
                   hero.chips[side].map((c, i) => (

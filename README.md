@@ -19,17 +19,20 @@ All wording is in [`content/site.ts`](content/site.ts). Footer placeholders are 
 
 ## Add a real screenshot
 
-1. Save the image in `public/screens`, for example `public/screens/inbox.png`.
-2. In `content/site.ts`, set `src: "/screens/inbox.png"` on the matching entry in `screens`. Add `darkSrc` for a separate dark-mode image.
+1. Save the image in `public/screens`, for example `public/screens/dashboard.png`.
+2. In `content/site.ts`, set `src: "/screens/dashboard.png"` on the matching entry in `screens`. Add `darkSrc` for a separate dark-mode image.
 3. Update `alt` so it describes the new image.
 
 Images fill the frame and are cropped from the right and bottom. Export at twice these sizes so they stay sharp:
 
-| Screen | Where | Frame content size |
+| Screen | Where | Largest size |
 |---|---|---|
-| `inbox` | Expanding card after the hero | 1086 x 562 |
-| `pipeline` | What you get | 546 x 393 |
-| `leadResponse`, `webChat`, `followUp`, `record` | How it works | 566 x 498 |
+| `conversation` | Expanding card after the hero | 1086 x 606 |
+| `dashboard`, `customers`, `closing`, `report` | The CRM section | 1680 x 606 |
+| `leadResponse`, `followUp`, `record` | How it works | 790 x 542 |
+| `webChat` | How it works | 790 x 498 |
+
+Until then, the built versions in `components/mocks/crm.tsx` follow the real CRM's menu, stages, columns and tabs, with made-up data.
 
 ## Themes
 
