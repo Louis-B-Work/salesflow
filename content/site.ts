@@ -74,12 +74,32 @@ export const hero = {
 };
 
 export const problem = {
-  headline: "Sunday, 9pm. A buyer enquires. Who answers?",
-  body: "Your team cares about every buyer. They still can't reply the moment each enquiry lands, remember every follow-up and call at exactly the right time. Most dealer CRMs record the enquiry and leave the rest to you.",
-  moments: [
-    { time: "Sunday, 9:41pm", text: "The enquiry lands. The showroom is dark." },
-    { time: "Overnight", text: "The buyer messages three other dealers." },
-    { time: "Monday morning", text: "Your team is back on the pitch. The buyer may have bought elsewhere." },
+  // Each phrase stays whole. The last one always starts a new line.
+  headline: ["Sunday, 9pm.", "A buyer enquires.", "Who answers?"],
+  body: "Your team cares about every buyer, but they can't reply the moment each enquiry lands. Most dealer CRMs record the enquiry and leave the rest to you.",
+  breakLabel: "Where the flow breaks",
+  // One chain of cause and effect. The flow breaks at the second step.
+  steps: [
+    {
+      time: "Sunday, 9:41pm",
+      title: "The enquiry lands",
+      text: "A buyer asks about a car on your website. The showroom is closed.",
+    },
+    {
+      time: "Sunday night",
+      title: "Nobody replies",
+      text: "Your team is off until morning, so the enquiry sits unanswered in the inbox.",
+    },
+    {
+      time: "Overnight",
+      title: "The buyer stops waiting",
+      text: "With no answer from you, they message three other dealers.",
+    },
+    {
+      time: "Monday morning",
+      title: "Your reply is too late",
+      text: "Your team gets back to them, but they may already have bought from a dealer who answered first.",
+    },
   ],
 };
 
