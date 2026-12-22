@@ -82,7 +82,7 @@ export const problem = {
   headline: ["Sunday, 9pm.", "A buyer enquires.", "Who answers?"],
   body: "Your team cares about every buyer, but they can't reply the moment each enquiry lands. Most dealer CRMs record the enquiry and leave the rest to you.",
   label: "Without SalesFlow",
-  breakLabel: "Where the flow breaks",
+  breakLabel: "The flow breaks",
   // One chain of cause and effect. The flow breaks at the second step.
   steps: [
     {
