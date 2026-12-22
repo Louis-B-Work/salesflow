@@ -420,11 +420,14 @@
 
 /* These sections bring their own top padding, so links land flush */
 #sales-crm,
-#agents,
 #how-it-works,
 #proof,
 #pricing {
   scroll-margin-top: -6rem;
+}
+/* No space above its heading, so it needs room below the nav instead */
+#agents {
+  scroll-margin-top: clamp(1rem, 4vw, 3.5rem);
 }
 
 /* Phones: the hero card floats between the navbar and the wordmark */
@@ -517,7 +520,6 @@ html:has(.demo-dialog[open]) {
 /* Phones: secondary detail folds under its title. Without JS it all shows. */
 @media (width < 48rem) {
   #sales-crm,
-  #agents,
   #how-it-works,
   #proof,
   #pricing {
