@@ -29,18 +29,18 @@ export function Nav() {
           scrolled || open ? "border-line bg-surface text-ink" : "border-transparent"
         }`}
       >
-        <div className="flex h-16 items-center justify-between gap-3 pl-5 pr-2 max-[23rem]:gap-1 max-[23rem]:pl-4 max-[23rem]:pr-1 lg:h-[4.5rem] lg:pl-7 lg:pr-3 xl:grid xl:grid-cols-[1fr_auto_1fr]">
-          <a href="#main" aria-label="salesflow, back to top" className="justify-self-start py-2">
+        <div className="flex h-16 items-center justify-between gap-3 pl-5 pr-2 max-[24rem]:gap-1 max-[24rem]:pl-4 max-[24rem]:pr-1 lg:h-[4.5rem] lg:pl-7 lg:pr-3 xl:grid xl:grid-cols-[1fr_auto_1fr]">
+          <a href="#main" aria-label="SalesFlow, back to top" className="justify-self-start py-2">
             <Logo />
           </a>
-          <nav aria-label="Main" className="hidden items-center text-[1.0625rem] font-semibold lg:flex xl:gap-1 xl:text-[1.1875rem]">
+          <nav aria-label="Main" className="hidden items-center whitespace-nowrap font-semibold lg:flex xl:gap-1 xl:text-[1.1875rem]">
             {nav.links.map((l) => (
-              <a key={l.href} href={l.href} className="rounded-full px-3.5 py-3 transition-colors duration-200 hover:bg-surface-2 xl:px-6">
+              <a key={l.href} href={l.href} className="rounded-full px-2.5 py-3 transition-colors duration-200 hover:bg-surface-2 xl:px-6">
                 {l.label}
               </a>
             ))}
           </nav>
-          <div className="flex items-center gap-2 justify-self-end max-[23rem]:gap-0.5 xl:gap-3">
+          <div className="flex items-center gap-2 justify-self-end max-[24rem]:gap-0.5 xl:gap-3">
             <ThemeSwitcher />
             <a href={nav.cta.href} className={`${buttonClass()} max-sm:hidden xl:!px-8 xl:!text-[1.125rem]`}>
               {nav.cta.label}

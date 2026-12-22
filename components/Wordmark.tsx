@@ -13,7 +13,7 @@ export function Wordmark({ animate = false, className = "" }: { animate?: boolea
   return (
     <div className={`wordmark-box ${className}`} aria-hidden="true">
       <div className="wordmark">
-        {[..."salesflow"].map((letter, i) => (
+        {[..."SalesFlow"].map((letter, i) => (
           <span key={i} className={animate ? "wave" : undefined} style={{ "--i": i } as CSSProperties}>
             {letter}
           </span>
@@ -25,6 +25,6 @@ export function Wordmark({ animate = false, className = "" }: { animate?: boolea
 
 export function Logo() {
   return (
-    <span className="block pb-[0.12em] text-[1.75rem] font-semibold leading-none tracking-[-0.045em] max-[23rem]:text-[1.5rem] xl:text-[2rem]">salesflow</span>
+    <span className="block pb-[0.12em] text-[1.75rem] font-semibold leading-none tracking-[-0.045em] max-[23rem]:text-[1.5rem] xl:text-[2rem]">SalesFlow</span>
   );
 }

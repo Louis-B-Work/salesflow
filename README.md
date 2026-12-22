@@ -1,6 +1,6 @@
-# salesflow
+# SalesFlow
 
-One-page site for salesflow, the dealer CRM with three AI agents inside.
+One-page site for SalesFlow, the dealer CRM with three AI agents inside.
 Built with Next.js, Tailwind CSS, GSAP ScrollTrigger and Lenis.
 
 ## Run it

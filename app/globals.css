@@ -246,12 +246,12 @@
   letter-spacing: -0.045em;
   white-space: nowrap;
   user-select: none;
-  font-size: 26.6cqw;
+  font-size: 24.75cqw;
   /* Drops the baseline just past the bottom edge */
   margin-bottom: -0.068em;
   /* Evens out the side bearings so left and right bleed match */
   position: relative;
-  left: -0.017em;
+  left: -0.033em;
 }
 .disc {
   --hi: color-mix(in oklab, var(--accent), white 45%);

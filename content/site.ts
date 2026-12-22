@@ -17,15 +17,15 @@ export type Screen = {
 export const screens = {
   conversation: {
     src: null,
-    alt: "Priya Shah's record in the salesflow CRM: the enquiry was answered in 6 seconds and a test drive is booked for Thursday at 10:30 with Sam Reid.",
+    alt: "Priya Shah's record in the SalesFlow CRM: the enquiry was answered in 6 seconds and a test drive is booked for Thursday at 10:30 with Sam Reid.",
   },
   dashboard: {
     src: null,
-    alt: "salesflow dashboard: customers, unallocated leads, appointments, priority queue, and the proposals waiting for action.",
+    alt: "SalesFlow dashboard: customers, unallocated leads, appointments, priority queue, and the proposals waiting for action.",
   },
   customers: {
     src: null,
-    alt: "salesflow customer list: buyers counted by stage, with overdue test drives and unallocated leads flagged.",
+    alt: "SalesFlow customer list: buyers counted by stage, with overdue test drives and unallocated leads flagged.",
   },
   closing: {
     src: null,
@@ -33,7 +33,7 @@ export const screens = {
   },
   report: {
     src: null,
-    alt: "salesflow sales report: vehicles sold, average selling price, finance penetration and gross profit for the month.",
+    alt: "SalesFlow sales report: vehicles sold, average selling price, finance penetration and gross profit for the month.",
   },
   leadResponse: {
     src: null,
@@ -54,11 +54,11 @@ export const screens = {
 } satisfies Record<string, Screen>;
 
 export const meta = {
-  tab: "salesflow",
+  tab: "SalesFlow",
   // Not on the page yet: these two show as preview text when the link is shared.
-  title: "salesflow | The dealer CRM with three AI agents inside",
+  title: "SalesFlow | The dealer CRM with three AI agents inside",
   description:
-    "salesflow is the dealer CRM with three AI agents inside. They reply to car enquiries in seconds, stay in touch until the buyer is ready to visit, then pass them to your sales team.",
+    "SalesFlow is the dealer CRM with three AI agents inside. They reply to car enquiries in seconds, stay in touch until the buyer is ready to visit, then pass them to your sales team.",
 };
 
 export const nav = {
@@ -89,7 +89,7 @@ export const problem = {
   headline: ["Sunday, 9pm.", "A buyer enquires.", "Who answers?"],
   // Bodies written as a list show every sentence on desktop and one on phones.
   body: ["Your team cares about every buyer, but they can't reply the moment each enquiry lands.", "Most dealer CRMs record the enquiry and leave the rest to you."],
-  label: "Without salesflow",
+  label: "Without SalesFlow",
   breakLabel: "The flow breaks",
   // One chain of cause and effect. The flow breaks at the second step.
   steps: [
@@ -116,8 +116,8 @@ export const problem = {
   ],
   // The same night again, step for step, with an unbroken flow.
   solved: {
-    label: "With salesflow",
-    headline: ["The same Sunday,", "with salesflow."],
+    label: "With SalesFlow",
+    headline: ["The same Sunday,", "with SalesFlow."],
     steps: [
       {
         time: "Sunday, 9:41pm",
@@ -126,7 +126,7 @@ export const problem = {
       },
       {
         time: "Seconds later",
-        title: "salesflow replies",
+        title: "SalesFlow replies",
         text: "An agent confirms the car is in stock and offers times for a test drive.",
       },
       {
@@ -212,10 +212,10 @@ export const howItWorks = {
 };
 
 export const comparison = {
-  headline: ["A chatbot answers.", "salesflow books the test drive."],
-  body: ["A bolt-on chatbot forgets the buyer once the chat closes.", "A lead-provider inbox only tells you someone enquired.", "In salesflow, every reply, test drive and follow-up lands on the record your team already works from."],
+  headline: ["A chatbot answers.", "SalesFlow books the test drive."],
+  body: ["A bolt-on chatbot forgets the buyer once the chat closes.", "A lead-provider inbox only tells you someone enquired.", "In SalesFlow, every reply, test drive and follow-up lands on the record your team already works from."],
   // `short` is the wording phones show instead.
-  columns: { them: "Typical dealer CRM plus a bolt-on chatbot", themShort: "CRM plus chatbot", us: "salesflow" },
+  columns: { them: "Typical dealer CRM plus a bolt-on chatbot", themShort: "CRM plus chatbot", us: "SalesFlow" },
   rows: [
     { text: "Answers every enquiry in seconds, including nights and weekends", short: "Replies in seconds, 24/7" },
     { text: "Shows your team who to close next, and why", short: "Shows who to close next" },
@@ -258,7 +258,7 @@ export const demo = {
 
 /** Placeholders. Replace each value once confirmed. */
 export const footer = {
-  email: "[salesflow email]",
+  email: "[SalesFlow email]",
   legal: "[Legal company line]",
   links: ["[Privacy]", "[Terms]"],
 };

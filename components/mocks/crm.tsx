@@ -3,7 +3,7 @@ import { Disc } from "@/components/Wordmark";
 import { AgentNote, Avatar, Booking, Bubble } from "./parts";
 
 /*
- * The salesflow CRM, drawn to match the real product: same menu, stages,
+ * The SalesFlow CRM, drawn to match the real product: same menu, stages,
  * columns and tabs. All people, cars and figures are made up.
  * Sizes follow the frame (@container), not the page.
  */
