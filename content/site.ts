@@ -209,13 +209,14 @@ export const howItWorks = {
 export const comparison = {
   headline: ["A chatbot answers.", "SalesFlow books the test drive."],
   body: ["A bolt-on chatbot forgets the buyer once the chat closes.", "A lead-provider inbox only tells you someone enquired.", "In SalesFlow, every reply, test drive and follow-up lands on the record your team already works from."],
-  columns: { them: "Typical dealer CRM plus a bolt-on chatbot", us: "SalesFlow" },
+  // `short` is the wording phones show instead.
+  columns: { them: "Typical dealer CRM plus a bolt-on chatbot", themShort: "CRM plus chatbot", us: "SalesFlow" },
   rows: [
-    "Answers every enquiry in seconds, including nights and weekends",
-    "AI agents and sales team share one customer record",
-    "Follows up until the buyer is ready to visit, then hands over and stops",
-    "Shows your team who to close next, and why",
-    "Live in days, with no developer needed",
+    { text: "Answers every enquiry in seconds, including nights and weekends", short: "Replies in seconds, 24/7" },
+    { text: "AI agents and sales team share one customer record", short: "One shared record" },
+    { text: "Follows up until the buyer is ready to visit, then hands over and stops", short: "Follows up, then hands over" },
+    { text: "Shows your team who to close next, and why", short: "Shows who to close next" },
+    { text: "Live in days, with no developer needed", short: "Live in days, no developer" },
   ],
 };
 
