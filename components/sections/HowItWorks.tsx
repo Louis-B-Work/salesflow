@@ -99,7 +99,7 @@ export function HowItWorks() {
         <h2 data-reveal className="h-display max-w-[14ch]">
           {c.headline}
         </h2>
-        <p data-reveal className="lede mt-5 max-w-[34rem] text-muted">
+        <p data-reveal className="lede mt-5 max-w-[34rem] text-muted max-md:hidden">
           {c.body}
         </p>
         <Journey />

@@ -172,7 +172,7 @@ export const whatYouGet = {
 export const howItWorks = {
   headline: "Follow one enquiry from first message to test drive.",
   cta: "Want to see this on one of your own enquiries?",
-  swipe: "Swipe to follow Priya's journey",
+  swipe: "Swipe to follow the journey",
   body: "Priya has one conversation. Behind it, three agents and your sales team share the same record.",
   steps: [
     {

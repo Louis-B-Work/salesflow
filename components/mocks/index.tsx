@@ -9,16 +9,13 @@ const inboxList = [
   { initials: "JB", name: "Jo Barnes", text: "Thanks, that's really helpful", time: "7:12pm" },
 ];
 
-/** `brief` drops one message on phones, where the walkthrough shows the whole chat. */
-function LeadThread({ brief = false }: { brief?: boolean }) {
+function LeadThread() {
   return (
     <>
-      <Bubble from="buyer">Hi, I&apos;ve seen the blue 2022 hatchback on your website. Is it still available, and could I book a test drive this week?</Bubble>
-      <Bubble from="agent">Hi Priya, yes, it&apos;s still in stock. Would Tuesday or Thursday suit you for a test drive? And will you have a car to part-exchange?</Bubble>
+      <Bubble from="buyer" short="Is the blue 2022 hatchback still available?">Hi, I&apos;ve seen the blue 2022 hatchback on your website. Is it still available, and could I book a test drive this week?</Bubble>
+      <Bubble from="agent" short="Hi Priya, yes. Tuesday or Thursday for a test drive?">Hi Priya, yes, it&apos;s still in stock. Would Tuesday or Thursday suit you for a test drive? And will you have a car to part-exchange?</Bubble>
       <AgentNote>Lead response agent, replied in 6s</AgentNote>
-      <div className={brief ? "contents max-md:hidden" : "contents"}>
-        <Bubble from="buyer">Thursday morning works. Around 10:30? And yes, I&apos;d want to part-exchange.</Bubble>
-      </div>
+      <Bubble from="buyer" short="Thursday, 10:30 please.">Thursday morning works. Around 10:30? And yes, I&apos;d want to part-exchange.</Bubble>
       <Booking>Test drive, Thu 10:30 with Sam Reid</Booking>
     </>
   );
@@ -50,7 +47,7 @@ export function InboxMock() {
           <span className="rounded-full bg-surface-2 px-3 py-1 text-[0.75rem] font-semibold">Qualified</span>
         </div>
         <div className="flex flex-1 flex-col justify-center gap-3 p-4 md:p-5">
-          <LeadThread brief />
+          <LeadThread />
         </div>
       </div>
       <div className="hidden border-l border-line p-5 @4xl:block">
@@ -115,8 +112,8 @@ export function LeadResponseMock() {
 export function WebChatMock() {
   return (
     <div className={threadClass}>
-      <Bubble from="buyer">Hi, I&apos;ve booked a test drive for Thursday. Can I get a rough value on my part-exchange before I come in?</Bubble>
-      <Bubble from="agent">Hi Priya, of course. I can see you&apos;re in on Thursday at 10:30 with Sam. Send me the reg and mileage and I&apos;ll add a guide valuation to your record, so Sam has it ready.</Bubble>
+      <Bubble from="buyer" short="Can I get a rough value on my part-exchange?">Hi, I&apos;ve booked a test drive for Thursday. Can I get a rough value on my part-exchange before I come in?</Bubble>
+      <Bubble from="agent" short="Of course. Send the reg and mileage, and Sam will have it ready for Thursday.">Hi Priya, of course. I can see you&apos;re in on Thursday at 10:30 with Sam. Send me the reg and mileage and I&apos;ll add a guide valuation to your record, so Sam has it ready.</Bubble>
       <AgentNote>Website chat agent, same record</AgentNote>
     </div>
   );
@@ -125,7 +122,7 @@ export function WebChatMock() {
 export function FollowUpMock() {
   return (
     <div className={threadClass}>
-      <Bubble from="agent">Hi Priya, looking forward to Thursday at 10:30. The car is set aside for your test drive, and I&apos;ve sent over the guide part-exchange figure so nothing is a surprise.</Bubble>
+      <Bubble from="agent" short="See you Thursday at 10:30, Priya. Your car is set aside.">Hi Priya, looking forward to Thursday at 10:30. The car is set aside for your test drive, and I&apos;ve sent over the guide part-exchange figure so nothing is a surprise.</Bubble>
       <AgentNote>Follow-up agent, day 3</AgentNote>
       <Bubble from="buyer">Great, thanks</Bubble>
     </div>
@@ -134,7 +131,7 @@ export function FollowUpMock() {
 
 export function RecordMock() {
   return (
-    <div className="flex h-full flex-col justify-center p-6">
+    <div className="flex h-full flex-col justify-center p-5 md:p-6">
       <div className="mb-4 flex items-center gap-3">
         <Avatar initials="PS" solid />
         <div>

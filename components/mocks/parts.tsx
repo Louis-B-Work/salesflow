@@ -1,14 +1,22 @@
 import type { ReactNode } from "react";
 import { Disc } from "@/components/Wordmark";
 
-export function Bubble({ from, children }: { from: "buyer" | "agent"; children: ReactNode }) {
+/** Chat message. `short` is the wording phones show instead. */
+export function Bubble({ from, short, children }: { from: "buyer" | "agent"; short?: string; children: ReactNode }) {
   return (
     <p
       className={`w-fit max-w-[84%] rounded-2xl px-3.5 py-2.5 text-[0.875rem] leading-snug ${
         from === "agent" ? "ml-auto rounded-br-md bg-primary text-on-primary" : "rounded-bl-md bg-surface-2 text-ink"
       }`}
     >
-      {children}
+      {short ? (
+        <>
+          <span className="md:hidden">{short}</span>
+          <span className="max-md:hidden">{children}</span>
+        </>
+      ) : (
+        children
+      )}
     </p>
   );
 }
@@ -42,6 +50,9 @@ export function Avatar({ initials, solid = false }: { initials: string; solid?: 
   );
 }
 
+// Phones leave these out to keep the card short.
+const wideOnly = ["Source", "Channels"];
+
 export const recordRows = [
   ["Source", "Website form"],
   ["Stage", "Qualified"],
@@ -54,7 +65,7 @@ export function RecordRows() {
   return (
     <dl className="divide-y divide-line text-[0.875rem]">
       {recordRows.map(([k, v]) => (
-        <div key={k} className="flex justify-between gap-4 py-2.5">
+        <div key={k} className={`flex justify-between gap-4 py-2.5 ${wideOnly.includes(k) ? "max-md:hidden" : ""}`}>
           <dt className="text-muted">{k}</dt>
           <dd className="text-right font-semibold">{v}</dd>
         </div>

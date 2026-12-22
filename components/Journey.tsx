@@ -38,8 +38,8 @@ export function Journey() {
     list.current!.scrollTo({ left: stops()[i], behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 
   return (
-    <div ref={root} className="mt-8 md:mt-12">
-      <div className="journey-track mb-7">
+    <div ref={root} className="mt-6 md:mt-12">
+      <div className="journey-track mb-6">
         <p className="mb-2 text-[0.9375rem] font-semibold text-muted">{c.swipe}</p>
         <div className="relative -mx-3 flex h-11 items-center justify-between">
           <span className="absolute inset-x-[1.375rem] h-0.5 rounded bg-line" />
@@ -64,7 +64,8 @@ export function Journey() {
                 {step.agent}
               </p>
               <h3 className="mt-2 text-[1.5rem] font-semibold leading-tight tracking-[-0.03em] md:mt-3 md:text-[1.75rem]">{step.title}</h3>
-              <p className="mt-2 text-muted">{step.text}</p>
+              {/* On phones the chat below tells it */}
+              <p className="mt-2 text-muted max-md:hidden">{step.text}</p>
             </div>
             <StepScreen step={step} className="max-md:h-full max-md:shadow-none" />
           </li>
