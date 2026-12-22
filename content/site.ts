@@ -67,7 +67,7 @@ export const nav = {
 
 export const hero = {
   headline: "Keep every enquiry in flow.",
-  body: "The dealer CRM with three AI agents inside. They answer enquiries in seconds, day or night, and pass ready buyers to your sales team.",
+  body: "The dealer CRM with three AI agents that answer every enquiry in seconds.",
   primary: { label: "Book a demo", href: "#demo" },
   secondary: { label: "See how it flows", href: "#how-it-works" },
   // Shown either side of the CRM window, top to bottom.

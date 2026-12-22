@@ -65,7 +65,7 @@ export function HeroStage() {
             <span className="sr-only">SalesFlow. </span>
             {hero.headline}
           </h1>
-          <p className="lede mt-5 max-w-[42rem] text-balance text-muted">{hero.body}</p>
+          <p className="lede mt-5 max-w-[26em] text-balance text-muted">{hero.body}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <ButtonLink href={hero.primary.href}>{hero.primary.label}</ButtonLink>
             <ButtonLink href={hero.secondary.href} variant="quiet">
