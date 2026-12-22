@@ -4,11 +4,11 @@ import { comparison as c } from "@/content/site";
 export function Comparison() {
   return (
     <section className="section-y wrap">
-      <div className="grid items-end gap-6 lg:grid-cols-12">
-        <h2 data-reveal className="h-display lg:col-span-7">
+      <div>
+        <h2 data-reveal className="h-display">
           {c.headline}
         </h2>
-        <p data-reveal className="text-muted lg:col-span-4 lg:col-start-9">
+        <p data-reveal className="intro mt-6 max-w-[58em] text-muted lg:mt-8">
           {c.body}
         </p>
       </div>

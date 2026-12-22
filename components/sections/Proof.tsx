@@ -9,7 +9,7 @@ export function Proof() {
       <DotField dot="--deep-line" base="--deep-line" className="[mask-image:linear-gradient(to_bottom,transparent_38%,black_70%)]" />
       <div className="section-y wrap relative">
         <div className="grid items-end gap-6 lg:grid-cols-12">
-          <h2 data-reveal className="h-display lg:col-span-6">
+          <h2 data-reveal className="h-display lg:col-span-7">
             {c.headline}
           </h2>
           <p data-reveal className="lede text-on-deep-muted lg:col-span-5 lg:col-start-8">

@@ -39,10 +39,10 @@ export function WhatYouGet() {
   return (
     <section id="what-you-get" className="wrap pb-[clamp(5rem,11vw,10rem)]">
       <div className="grid items-end gap-6 lg:grid-cols-12">
-        <h2 data-reveal className="h-display lg:col-span-7">
+        <h2 data-reveal className="h-display lg:col-span-6">
           {c.headline}
         </h2>
-        <p data-reveal className="lede text-muted lg:col-span-4 lg:col-start-9">
+        <p data-reveal className="intro text-muted lg:col-span-6 lg:pb-2">
           {c.body}
         </p>
       </div>
