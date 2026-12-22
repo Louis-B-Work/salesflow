@@ -37,7 +37,7 @@ export function Problem() {
           <div className="mt-14 lg:mt-20">
             <Timeline label={c.solved.label} steps={c.solved.steps} />
           </div>
-          <div data-reveal className="mt-14 flex flex-wrap gap-3 lg:mt-20">
+          <div data-reveal className="mt-14 flex flex-wrap gap-3 lg:mt-20 lg:justify-end">
             <ButtonLink href={nav.cta.href} variant="onDeep">
               {nav.cta.label}
             </ButtonLink>
