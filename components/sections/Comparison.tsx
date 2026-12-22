@@ -1,13 +1,11 @@
-import { Cross, Tick } from "@/components/ui";
+import { Cross, PhraseTitle, Tick } from "@/components/ui";
 import { comparison as c } from "@/content/site";
 
 export function Comparison() {
   return (
     <section className="section-y wrap">
       <div>
-        <h2 data-reveal className="h-display">
-          {c.headline}
-        </h2>
+        <PhraseTitle phrases={c.headline} />
         <p data-reveal className="intro mt-6 max-w-[58em] text-muted lg:mt-8">
           {c.body}
         </p>

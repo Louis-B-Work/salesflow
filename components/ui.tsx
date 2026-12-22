@@ -20,6 +20,20 @@ export function ButtonLink({ href, variant, className = "", children }: { href: 
   );
 }
 
+/** Section title made of phrases that stay whole. The last one always starts a new line. */
+export function PhraseTitle({ phrases, endClass = "" }: { phrases: string[]; endClass?: string }) {
+  return (
+    <h2 data-reveal className="h-display">
+      {phrases.slice(0, -1).map((phrase) => (
+        <span key={phrase}>
+          <span className="inline-block whitespace-nowrap">{phrase}</span>{" "}
+        </span>
+      ))}
+      <span className={`block ${endClass}`}>{phrases.at(-1)}</span>
+    </h2>
+  );
+}
+
 /** Closing line of a section with a demo button beside it. */
 export function CtaRow({ text }: { text: string }) {
   return (

@@ -1,20 +1,6 @@
 import { Timeline, timelineLabel } from "@/components/Timeline";
-import { ButtonLink } from "@/components/ui";
+import { ButtonLink, PhraseTitle } from "@/components/ui";
 import { hero, nav, problem as c } from "@/content/site";
-
-/** Section title made of phrases that stay whole. The last one always starts a new line. */
-function PhraseTitle({ phrases, endClass = "" }: { phrases: string[]; endClass?: string }) {
-  return (
-    <h2 data-reveal className="h-display">
-      {phrases.slice(0, -1).map((phrase) => (
-        <span key={phrase}>
-          <span className="inline-block whitespace-nowrap">{phrase}</span>{" "}
-        </span>
-      ))}
-      <span className={`block ${endClass}`}>{phrases.at(-1)}</span>
-    </h2>
-  );
-}
 
 /** The same Sunday night twice: the flow breaks without SalesFlow, then holds with it. */
 export function Problem() {

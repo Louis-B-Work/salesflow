@@ -205,7 +205,7 @@ export const howItWorks = {
 };
 
 export const comparison = {
-  headline: "A chatbot answers. SalesFlow follows through.",
+  headline: ["A chatbot answers.", "SalesFlow books the test drive."],
   body: "A bolt-on chatbot forgets the buyer once the chat closes. A lead-provider inbox only tells you someone enquired. In SalesFlow, every reply, test drive and follow-up lands on the record your team already works from.",
   columns: { them: "Typical dealer CRM plus a bolt-on chatbot", us: "SalesFlow" },
   rows: [
