@@ -70,7 +70,7 @@ export const hero = {
   body: "The dealer CRM with three AI agents inside. They answer enquiries in seconds, day or night, and pass ready buyers to your sales team.",
   primary: { label: "Book a demo", href: "#demo" },
   secondary: { label: "See how it flows", href: "#how-it-works" },
-  chips: ["Replied in 6s", "Test drive booked, Thu 10:30", "Part-exchange noted"],
+  chips: ["Replied in 6s", "Test drive booked", "Part-exchange noted"],
 };
 
 export const problem = {

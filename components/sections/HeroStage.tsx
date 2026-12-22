@@ -13,7 +13,8 @@ import { hero, screens } from "@/content/site";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-const chipSpots = ["left-[3%] top-[56%]", "right-[3%] bottom-[13%]", "left-[6%] bottom-[15%]"];
+// Sit just over the edge of the CRM window, near its top, in the order of hero.chips.
+const chipSpots = ["right-full -mr-1.5 top-[9%]", "left-full -ml-4 top-[16%]", "right-full -mr-1.5 top-[25%] 2xl:mr-4"];
 
 export function HeroStage() {
   const root = useRef<HTMLDivElement>(null);
@@ -77,26 +78,29 @@ export function HeroStage() {
           <div className="stage-back stage-back-1 absolute inset-0 rounded-[56px] bg-accent" />
           <div className="stage-card relative flex min-h-svh items-center justify-center overflow-hidden bg-deep px-4 pb-10 pt-24 will-change-transform sm:px-8">
             <DotField dot="--deep-line" base="--deep-line" />
-            <ProductFrame
-              screen={screens.inbox}
-              className="relative h-[min(38rem,calc(100svh-9.5rem))] w-full max-w-[68rem]"
-              aside={
-                <span className="flex items-center gap-1.5">
-                  <Disc className="h-2.5 w-2.5" />3 agents working
-                </span>
-              }
-            >
-              <InboxMock />
-            </ProductFrame>
-            {hero.chips.map((c, i) => (
-              <p
-                key={c}
-                aria-hidden="true"
-                className={`stage-chip absolute hidden items-center gap-2 rounded-full bg-deep-accent px-5 py-3 text-[0.9375rem] font-semibold text-deep shadow-[0_16px_40px_-12px_rgb(0_0_0/0.45)] lg:flex ${chipSpots[i]}`}
+            {/* From xl, leaves room either side for the chips */}
+            <div className="relative w-full max-w-[68rem] xl:max-w-[min(68rem,calc(100vw-23rem))]">
+              <ProductFrame
+                screen={screens.inbox}
+                className="h-[min(38rem,calc(100svh-9.5rem))]"
+                aside={
+                  <span className="flex items-center gap-1.5">
+                    <Disc className="h-2.5 w-2.5" />3 agents working
+                  </span>
+                }
               >
-                {c}
-              </p>
-            ))}
+                <InboxMock />
+              </ProductFrame>
+              {hero.chips.map((c, i) => (
+                <p
+                  key={c}
+                  aria-hidden="true"
+                  className={`stage-chip absolute hidden items-center whitespace-nowrap gap-2 rounded-full bg-deep-accent px-4 py-3 text-[0.9375rem] font-semibold text-deep shadow-[0_16px_40px_-12px_rgb(0_0_0/0.45)] xl:flex ${chipSpots[i]}`}
+                >
+                  {c}
+                </p>
+              ))}
+            </div>
           </div>
         </div>
       </div>
