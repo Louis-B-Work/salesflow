@@ -1,6 +1,9 @@
 import type { ReactNode } from "react";
 import type { Screen } from "@/content/site";
 
+// Plain images do not get the subfolder added for them.
+const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 /**
  * Window frame for product visuals. Shows the coded mock passed as children
  * until the screen has a `src`, then shows the screenshot instead.
@@ -21,9 +24,9 @@ export function ProductFrame({ screen, children, className = "", aside }: { scre
         {screen.src ? (
           <>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={screen.src} alt="" className={`shot-light ${img}`} />
+            <img src={base + screen.src} alt="" className={`shot-light ${img}`} />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={screen.darkSrc ?? screen.src} alt="" className={`shot-dark ${img}`} />
+            <img src={base + (screen.darkSrc ?? screen.src)} alt="" className={`shot-dark ${img}`} />
           </>
         ) : (
           children

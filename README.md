@@ -43,6 +43,10 @@ Colours are the variables at the top of [`app/globals.css`](app/globals.css). Th
 
 Once a theme is chosen, remove `<ThemeSwitcher />` from `components/sections/Nav.tsx`.
 
+## Publish
+
+Every push to `main` builds the site and publishes it to GitHub Pages ([workflow](.github/workflows/pages.yml)). In the repo settings, Pages > Source must be set to "GitHub Actions" once.
+
 ## Before launch
 
 - [ ] Connect the demo form: `onSubmit` in `components/DemoForm.tsx`. It validates but sends nothing. Remove `previewNote` from `content/site.ts` afterwards.
