@@ -244,21 +244,6 @@
 .disc-ball {
   background: radial-gradient(circle at 34% 28%, var(--hi), var(--accent) 52%, var(--lo));
 }
-@media (max-width: 639px) {
-  .wordmark-stack .wordmark {
-    flex-direction: column;
-    align-items: stretch;
-    left: 0;
-    font-size: 50.2cqw;
-  }
-  .wordmark-stack .wordmark > span {
-    margin-left: -0.035em;
-  }
-  /* "flow" is narrower than "sales", so it is set larger to reach both edges */
-  .wordmark-stack .wordmark > span + span {
-    font-size: 1.128em;
-  }
-}
 
 /* ------------------------------------------------------------------ *
  * Hero stage: hero stays put while the card rises, grows and is then

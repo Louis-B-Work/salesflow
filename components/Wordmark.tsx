@@ -10,24 +10,14 @@ export function Disc({ className = "", style }: { className?: string; style?: CS
  * its parent must clip overflow. Decorative: the name is given in text elsewhere.
  */
 export function Wordmark({ animate = false, className = "" }: { animate?: boolean; className?: string }) {
-  const letters = (word: string, from: number) =>
-    [...word].map((l, i) => (
-      <span
-        key={i}
-        className={`inline-block ${animate ? "wave" : ""}`}
-        style={{ "--i": from + i } as CSSProperties}
-      >
-        {l}
-      </span>
-    ));
-
   return (
-    <div className={`wordmark-box wordmark-stack ${className}`} aria-hidden="true">
+    <div className={`wordmark-box ${className}`} aria-hidden="true">
       <div className="wordmark">
-        <span>{letters("sales", 0)}</span>
-        <span>
-          {letters("flow", 5)}
-        </span>
+        {[..."salesflow"].map((letter, i) => (
+          <span key={i} className={animate ? "wave" : undefined} style={{ "--i": i } as CSSProperties}>
+            {letter}
+          </span>
+        ))}
       </div>
     </div>
   );
